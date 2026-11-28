@@ -915,6 +915,67 @@
     }
 
     updateEstimate();
+<!-- دکمه‌های ارتباط سریع: تماس، واتساپ، تلگرام و ایمیل -->
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin: 24px 0; direction: rtl;">
+
+    <a href="tel:09335310974" 
+       style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background-color: #107c41; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">
+      <span>📞</span>
+      <span>تماس مستقیم: 09335310974</span>
+    </a>
+
+    <a href="https://wa.me/989335310974?text=سلام%20وقت%20بخیر،%20از%20سایت%20اکسل%20بیس%20برای%20سفارش%20خدمات%20اکسل%20پیام%20می‌دهم." 
+       target="_blank" rel="noopener noreferrer"
+       style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background-color: #25D366; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">
+      <span>💬</span>
+      <span>ارسال پیام در واتساپ</span>
+    </a>
+
+    <a href="https://t.me/YOUR_TELEGRAM_ID" 
+       target="_blank" rel="noopener noreferrer"
+       style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background-color: #0088cc; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">
+      <span>✈️</span>
+      <span>ارسال پیام در تلگرام</span>
+    </a>
+
+    <a href="mailto:SINAPKNM@gmail.com?subject=سفارش%20خدمات%20اکسل%20-%20اکسل%20بیس" 
+       style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background-color: #334155; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">
+      <span>✉️</span>
+      <span>ارسال ایمیل</span>
+    </a>
+
+  </div>
+
+  <script>
+    function switchTab(name, el) {
+      ["sales", "inventory", "cashflow"].forEach(id => {
+        document.getElementById("tab-" + id).style.display = id === name ? "block" : "none";
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function updateEstimate() {
+      const base = Number(document.getElementById("serviceKind").value);
+      const mult = Number(document.getElementById("scopeLevel").value);
+      const result = Math.round(base * mult).toLocaleString("fa-IR");
+      document.getElementById("estimateOutput").textContent = result + " تومان";
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("userPhone").value.trim();
+      const details = document.getElementById("projectDetails").value.trim();
+      const text = `سلام، سفارش جدید از سایت اکسل بیس:\nنام: ${name}\nشماره تماس: ${phone}\nتوضیحات: ${details}`;
+      const url = `https://wa.me/989335310974?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    updateEstimate();
+  </script>
+</body>
+</html>
   </script>
 </body>
 </html>
