@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اکسل بیس | خدمات تخصصی اکسل، داشبورد و گزارش‌سازی</title>
+  <title>اکسل بیس | مهندسی داده، داشبورد و خودکارسازی اکسل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f7f5;
-      --surface: #ffffff;
-      --surface-alt: #eef5f0;
-      --text: #16221b;
-      --muted: #526359;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #16a34a;
-      --border: #d9e4dd;
-      --radius: 16px;
-      --shadow: 0 10px 30px rgba(15, 34, 27, 0.06);
+      --bg: #0b1117;
+      --bg-soft: #111923;
+      --card: rgba(20, 30, 42, 0.82);
+      --card-hover: rgba(27, 41, 58, 0.96);
+      --text: #f3f7fb;
+      --muted: #9fb0c3;
+      --primary: #10b981;
+      --primary-glow: rgba(16, 185, 129, 0.24);
+      --secondary: #38bdf8;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius: 20px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -30,27 +34,32 @@
     }
 
     body {
-      font-family: Tahoma, "Vazirmatn", "IRANSans", sans-serif;
-      background: var(--bg);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.12), transparent 38%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.85;
+      overflow-x: hidden;
     }
 
     .container {
-      width: min(1120px, 92%);
+      width: min(1160px, 92%);
       margin: 0 auto;
     }
 
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 30;
+      background: rgba(11, 17, 23, 0.78);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-wrap {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -62,40 +71,53 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 800;
-      font-size: 1.2rem;
     }
 
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981, #059669 55%, #0284c7);
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 1.05rem;
+      color: #fff;
+      box-shadow: 0 8px 24px var(--primary-glow);
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 400;
     }
 
     nav {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
     }
 
     nav a:hover {
-      color: var(--primary);
+      color: var(--text);
     }
 
     .btn {
@@ -103,126 +125,218 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      border: none;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 1px solid transparent;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       text-decoration: none;
-      transition: 0.2s ease;
+      transition: all 0.24s ease;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
+      box-shadow: 0 10px 26px var(--primary-glow);
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      transform: translateY(-2px);
+      filter: brightness(1.06);
     }
 
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--border);
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-color: var(--border);
     }
 
-    .btn-outline:hover {
-      background: var(--surface-alt);
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(16, 185, 129, 0.45);
     }
 
+    /* Hero */
     .hero {
-      padding: 56px 0 40px;
+      padding: 68px 0 46px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 32px;
       align-items: center;
     }
 
-    .tag {
-      display: inline-block;
-      background: var(--surface-alt);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
     }
 
     h1 {
-      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
-      line-height: 1.35;
-      margin-bottom: 14px;
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      font-weight: 900;
+      line-height: 1.32;
+      margin-bottom: 18px;
+      background: linear-gradient(120deg, #ffffff 20%, #a7f3d0 75%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--muted);
       font-size: 1rem;
-      margin-bottom: 24px;
+      max-width: 60ch;
+      margin-bottom: 28px;
     }
 
-    .hero-actions {
+    .hero-cta {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
+      margin-bottom: 32px;
     }
 
-    .hero-card {
-      background: var(--surface);
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .metric-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .metric-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Visual Dashboard Preview Card */
+    .dash-preview {
+      background: linear-gradient(165deg, rgba(24, 36, 51, 0.95), rgba(14, 22, 32, 0.95));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow);
     }
 
-    .hero-card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 12px;
-      color: var(--primary-dark);
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .stat-list {
+    .dash-badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: rgba(11, 17, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .kpi-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .kpi-card strong {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .bar-list {
       display: grid;
       gap: 12px;
     }
 
-    .stat-item {
-      background: var(--surface-alt);
-      border-radius: 12px;
-      padding: 12px 14px;
+    .bar-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
-    }
-
-    .stat-item strong {
-      color: var(--primary-dark);
-    }
-
-    section {
-      padding: 44px 0;
-    }
-
-    .section-head {
-      margin-bottom: 24px;
-    }
-
-    .section-head h2 {
-      font-size: 1.55rem;
+      font-size: 0.82rem;
       margin-bottom: 6px;
+      color: var(--muted);
     }
 
-    .section-head p {
+    .bar-track {
+      height: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #38bdf8);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .sec-head {
+      margin-bottom: 28px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .sec-head p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .grid-3 {
@@ -232,17 +346,37 @@
     }
 
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       box-shadow: var(--shadow);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
     }
 
     .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-      color: var(--primary-dark);
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
 
     .card p {
@@ -250,135 +384,129 @@
       font-size: 0.92rem;
     }
 
+    /* Tabs & Tables */
     .tabs {
       display: flex;
       gap: 10px;
-      margin-bottom: 16px;
       flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
     .tab-btn {
-      padding: 9px 16px;
-      border-radius: 10px;
+      padding: 10px 18px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
       font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
-      border-color: var(--primary);
+      border-color: transparent;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
       font-size: 0.92rem;
     }
 
     th, td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
       text-align: right;
     }
 
     th {
-      background: var(--surface-alt);
-      color: var(--primary-dark);
+      color: #6ee7b7;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
     }
 
-    .calc-form, .order-form {
+    /* Estimator & Contact */
+    .two-col {
       display: grid;
-      gap: 14px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-stack {
+      display: grid;
+      gap: 16px;
     }
 
     label {
-      font-size: 0.92rem;
-      font-weight: 700;
       display: block;
-      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: #e2e8f0;
     }
 
     select, input, textarea {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #fff;
+      background: rgba(11, 17, 23, 0.78);
       color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease;
     }
 
-    .price-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
     }
 
-    .price-amount {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .estimate-panel {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), rgba(20, 30, 42, 0.92));
+      border: 1px solid rgba(16, 185, 129, 0.32);
       border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      padding: 26px;
       display: grid;
       gap: 14px;
     }
 
-    .phone-link {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary-dark);
+    .estimate-val {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 900;
+      color: #6ee7b7;
+    }
+
+    .contact-highlight {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #34d399;
       text-decoration: none;
       direction: ltr;
       display: inline-block;
     }
 
     footer {
-      margin-top: 40px;
-      background: var(--surface);
+      margin-top: 48px;
+      padding: 28px 0;
       border-top: 1px solid var(--border);
-      padding: 24px 0;
-      text-align: center;
+      background: rgba(11, 17, 23, 0.85);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      text-align: center;
     }
 
-    .msg-success {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #dcfce7;
-      color: #14532d;
-      font-size: 0.92rem;
-      display: none;
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid, .grid-3, .two-col {
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .two-col, .hero-metrics {
         grid-template-columns: 1fr;
       }
     }
@@ -386,10 +514,13 @@
 </head>
 <body>
   <header>
-    <div class="container nav-wrap">
+    <div class="container nav-inner">
       <a href="#" class="brand">
-        <span class="brand-badge">EB</span>
-        <span>اکسل بیس | ExcelBase</span>
+        <span class="logo-mark">EB</span>
+        <span>
+          <span class="brand-title">اکسل بیس</span>
+          <span class="brand-sub">ExcelBase • داده، داشبورد و خودکارسازی</span>
+        </span>
       </a>
       <nav>
         <a href="#services">خدمات</a>
@@ -405,31 +536,70 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="tag">اکسل بیس • راهکارهای هوشمند اکسل</span>
-          <h1>تبدیل فایل‌های شلوغ اکسل به گزارش‌های دقیق، داشبورد و سیستم‌های خودکار</h1>
+          <div class="pill">
+            <span class="dot"></span>
+            <span>پاسخگویی و مشاوره مستقیم در اکسل بیس</span>
+          </div>
+          <h1>فایل‌های شلوغ اکسل را به داشبوردهای دقیق و سیستم‌های هوشمند تبدیل کنید</h1>
           <p>
-            در <strong>اکسل بیس</strong> فایل‌های حسابداری، انبار، فروش و گزارش‌های مدیریتی شما را با فرمول‌های حرفه‌ای، ساختار استاندارد و طراحی خوانا بازطراحی می‌کنیم تا در زمان صرفه‌جویی کنید و خطای انسانی به حداقل برسد.
+            در <strong>اکسل بیس (ExcelBase)</strong> ساختارهای پیچیده فروش، انبار، حسابداری و گزارش‌گیری مدیریتی را با فرمول‌های تمیز، اعتبارسنجی دقیق و طراحی چشم‌نواز می‌سازیم تا تصمیم‌گیری سریع‌تر و بدون خطا انجام شود.
           </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">ثبت سفارش پروژه</a>
-            <a href="#estimator" class="btn btn-outline">محاسبه برآورد هزینه</a>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">ثبت سفارش در واتساپ</a>
+            <a href="#samples" class="btn btn-ghost">مشاهده نمونه‌کارها</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-num">۱۰۰٪</div>
+              <div class="metric-label">ساختار استاندارد و قابل توسعه</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-num">سریع</div>
+              <div class="metric-label">کاهش خطای محاسبات دستی</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-num">09335310974</div>
+              <div class="metric-label">ارتباط مستقیم و بی‌واسطه</div>
+            </div>
           </div>
         </div>
 
-        <div class="hero-card">
-          <h3>مزیت‌های همکاری با اکسل بیس</h3>
-          <div class="stat-list">
-            <div class="stat-item">
-              <span>پشتیبانی مستقیم تلفنی</span>
-              <strong>09335310974</strong>
+        <div class="dash-preview">
+          <div class="dash-top">
+            <strong>نمای نمونه داشبورد اکسل بیس</strong>
+            <span class="dash-badge">گزارش زنده</span>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <span>صرفه‌جویی در زمان گزارش</span>
+              <strong>+۶۸٪</strong>
             </div>
-            <div class="stat-item">
-              <span>فرمول‌نویسی و خودکارسازی</span>
-              <strong>دقیق و قابل توسعه</strong>
+            <div class="kpi-card">
+              <span>دقت فرمول و کنترل داده</span>
+              <strong>۹۹.۸٪</strong>
             </div>
-            <div class="stat-item">
-              <span>تحویل فایل کاربردی</span>
-              <strong>آماده استفاده روزانه</strong>
+          </div>
+          <div class="bar-list">
+            <div>
+              <div class="bar-head">
+                <span>تحلیل فروش و سود ماهانه</span>
+                <span>۸۸٪</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>مدیریت موجودی و گردش انبار</span>
+                <span>۷۶٪</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 76%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>خودکارسازی گزارش‌های دوره‌ای</span>
+                <span>۹۲٪</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
             </div>
           </div>
         </div>
@@ -438,22 +608,25 @@
 
     <section id="services">
       <div class="container">
-        <div class="section-head">
+        <div class="sec-head">
           <h2>خدمات تخصصی اکسل بیس</h2>
-          <p>متناسب با نیاز کسب‌وکار، فروشگاه، شرکت یا پروژه شخصی شما</p>
+          <p>طراحی اختصاصی بر اساس گردش کار واقعی کسب‌وکار شما</p>
         </div>
         <div class="grid-3">
           <div class="card">
-            <h3>طراحی داشبورد مدیریتی</h3>
-            <p>نمایش شاخص‌های فروش، سود و زیان، جریان نقدینگی و عملکرد ماهانه با نمودارهای شفاف و به‌روزرسانی سریع.</p>
+            <div class="icon-box">01</div>
+            <h3>داشبوردهای مدیریتی و KPI</h3>
+            <p>خلاصه‌سازی داده‌های پراکنده در یک نمای منظم برای رصد سریع فروش، سود خالص، وصول مطالبات و عملکرد تیم‌ها.</p>
           </div>
           <div class="card">
-            <h3>فرمول‌نویسی و اتوماسیون</h3>
-            <p>رفع خطاهای فایل‌های قدیمی، نوشتن فرمول‌های پویا، خودکارسازی محاسبات تکراری و ساخت قالب‌های ورود اطلاعات.</p>
+            <div class="icon-box">02</div>
+            <h3>فرمول‌نویسی پیشرفته و اصلاح فایل</h3>
+            <p>رفع خطاهای تکراری، جایگزینی فرمول‌های دست‌وپاگیر با فرمول‌های پویا و ایمن‌سازی شیت‌ها در برابر ورود اشتباه داده.</p>
           </div>
           <div class="card">
-            <h3>مدیریت انبار، فروش و مالی</h3>
-            <p>طراحی فایل‌های گردش کالا، موجودی لحظه‌ای، فاکتور و صورت‌حساب مشتریان با ساختار منظم و کم‌خطا.</p>
+            <div class="icon-box">03</div>
+            <h3>سیستم انبار، مالی و صورت‌حساب</h3>
+            <p>ساخت فایل‌های ورود و خروج کالا، محاسبه بهای تمام‌شده، مانده حساب مشتریان و گزارش‌های آماده چاپ یا ارسال.</p>
           </div>
         </div>
       </div>
@@ -461,112 +634,111 @@
 
     <section id="samples">
       <div class="container">
-        <div class="section-head">
-          <h2>پیش‌نمایش نمونه‌کارها</h2>
-          <p>نمونه‌ای از ساختار جداول و گزارش‌هایی که در اکسل بیس پیاده‌سازی می‌شوند</p>
+        <div class="sec-head">
+          <h2>پیش‌نمایش ساختار نمونه‌کارها</h2>
+          <p>برای بررسی قالب خروجی‌ها روی هر تب کلیک کنید</p>
         </div>
-
         <div class="card">
           <div class="tabs">
-            <button class="tab-btn active" onclick="showSample('sales', this)">گزارش فروش و سود</button>
-            <button class="tab-btn" onclick="showSample('inventory', this)">کنترل موجودی انبار</button>
-            <button class="tab-btn" onclick="showSample('cashflow', this)">جریان نقدینگی</button>
+            <button class="tab-btn active" onclick="switchTab('sales', this)">گزارش فروش و سود</button>
+            <button class="tab-btn" onclick="switchTab('inventory', this)">کنترل موجودی انبار</button>
+            <button class="tab-btn" onclick="switchTab('cashflow', this)">جریان نقدینگی</button>
           </div>
 
-          <div id="sample-sales">
+          <div class="table-wrap" id="tab-sales">
             <table>
               <thead>
                 <tr>
-                  <th>عنوان محصول / خدمت</th>
-                  <th>تعداد فروش</th>
-                  <th>مبلغ کل (تومان)</th>
-                  <th>حاشیه سود</th>
+                  <th>بخش / محصول</th>
+                  <th>تعداد تراکنش</th>
+                  <th>فروش کل (تومان)</th>
+                  <th>سود خالص (تومان)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>بسته گزارش‌سازی ماهانه</td>
-                  <td>۲۴</td>
-                  <td>۸۴,۰۰۰,۰۰۰</td>
-                  <td>۳۸٪</td>
+                  <td>گزارش‌سازی مدیریتی</td>
+                  <td>۲۸</td>
+                  <td>۹۸,۰۰۰,۰۰۰</td>
+                  <td>۴۱,۰۰۰,۰۰۰</td>
                 </tr>
                 <tr>
-                  <td>سیستم کنترل موجودی انبار</td>
-                  <td>۱۵</td>
-                  <td>۶۷,۵۰۰,۰۰۰</td>
-                  <td>۴۲٪</td>
-                </tr>
-                <tr>
-                  <td>داشبورد عملکرد فروش</td>
+                  <td>فایل کنترل انبار و فروش</td>
                   <td>۱۹</td>
-                  <td>۹۵,۰۰۰,۰۰۰</td>
-                  <td>۴۰٪</td>
+                  <td>۷۶,۰۰۰,۰۰۰</td>
+                  <td>۳۳,۵۰۰,۰۰۰</td>
+                </tr>
+                <tr>
+                  <td>اتوماسیون محاسبات مالی</td>
+                  <td>۱۴</td>
+                  <td>۶۴,۰۰۰,۰۰۰</td>
+                  <td>۲۹,۰۰۰,۰۰۰</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div id="sample-inventory" style="display:none;">
+          <div class="table-wrap" id="tab-inventory" style="display:none;">
             <table>
               <thead>
                 <tr>
                   <th>کد کالا</th>
                   <th>نام قلم</th>
                   <th>موجودی فعلی</th>
-                  <th>وضعیت سفارش</th>
+                  <th>وضعیت</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>INV-101</td>
-                  <td>قلم مصرفی الف</td>
-                  <td>۱۲۰</td>
-                  <td>نرمال</td>
+                  <td>EB-101</td>
+                  <td>قلم پرمصرف شماره ۱</td>
+                  <td>۱۴۵</td>
+                  <td>موجودی کافی</td>
                 </tr>
                 <tr>
-                  <td>INV-102</td>
-                  <td>قلم مصرفی ب</td>
-                  <td>۱۸</td>
-                  <td>نزدیک نقطه سفارش</td>
+                  <td>EB-102</td>
+                  <td>قلم پرمصرف شماره ۲</td>
+                  <td>۱۶</td>
+                  <td>نزدیک حد سفارش</td>
                 </tr>
                 <tr>
-                  <td>INV-103</td>
-                  <td>قلم مصرفی ج</td>
-                  <td>۶۴</td>
-                  <td>نرمال</td>
+                  <td>EB-103</td>
+                  <td>قلم پرمصرف شماره ۳</td>
+                  <td>۸۲</td>
+                  <td>موجودی کافی</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div id="sample-cashflow" style="display:none;">
+          <div class="table-wrap" id="tab-cashflow" style="display:none;">
             <table>
               <thead>
                 <tr>
-                  <th>دوره زمانی</th>
-                  <th>دریافتی‌ها</th>
-                  <th>پرداختی‌ها</th>
-                  <th>خالص مانده</th>
+                  <th>بازه زمانی</th>
+                  <th>دریافتی‌ها (تومان)</th>
+                  <th>پرداختی‌ها (تومان)</th>
+                  <th>مانده خالص (تومان)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>هفته اول</td>
-                  <td>۱۲۰,۰۰۰,۰۰۰</td>
-                  <td>۷۵,۰۰۰,۰۰۰</td>
-                  <td>+۴۵,۰۰۰,۰۰۰</td>
+                  <td>۱۴۰,۰۰۰,۰۰۰</td>
+                  <td>۸۵,۰۰۰,۰۰۰</td>
+                  <td>+۵۵,۰۰۰,۰۰۰</td>
                 </tr>
                 <tr>
                   <td>هفته دوم</td>
-                  <td>۹۸,۰۰۰,۰۰۰</td>
-                  <td>۶۲,۰۰۰,۰۰۰</td>
-                  <td>+۳۶,۰۰۰,۰۰۰</td>
+                  <td>۱۱۸,۰۰۰,۰۰۰</td>
+                  <td>۷۰,۰۰۰,۰۰۰</td>
+                  <td>+۴۸,۰۰۰,۰۰۰</td>
                 </tr>
                 <tr>
                   <td>هفته سوم</td>
-                  <td>۱۴۵,۰۰۰,۰۰۰</td>
-                  <td>۸۹,۰۰۰,۰۰۰</td>
-                  <td>+۵۶,۰۰۰,۰۰۰</td>
+                  <td>۱۶۲,۰۰۰,۰۰۰</td>
+                  <td>۹۴,۰۰۰,۰۰۰</td>
+                  <td>+۶۸,۰۰۰,۰۰۰</td>
                 </tr>
               </tbody>
             </table>
@@ -577,40 +749,39 @@
 
     <section id="estimator">
       <div class="container">
-        <div class="section-head">
-          <h2>محاسبه‌گر تقریبی برآورد هزینه</h2>
-          <p>نوع پروژه و سطح پیچیدگی را انتخاب کنید تا بازه تقریبی هزینه را ببینید</p>
+        <div class="sec-head">
+          <h2>برآوردگر سریع هزینه پروژه</h2>
+          <p>نوع نیاز و سطح امکانات را انتخاب کنید تا بازه تقریبی را ببینید</p>
         </div>
-
         <div class="two-col">
           <div class="card">
-            <form class="calc-form" oninput="calculatePrice()">
+            <form class="form-stack" oninput="updateEstimate()">
               <div>
-                <label for="projectType">نوع پروژه</label>
-                <select id="projectType">
-                  <option value="1500000">اصلاح فرمول و مرتب‌سازی فایل موجود</option>
-                  <option value="3000000" selected>طراحی فایل انبار، فروش یا مالی</option>
-                  <option value="4500000">داشبورد مدیریتی و گزارش‌سازی چندبخشی</option>
+                <label for="serviceKind">نوع خدمت مورد نیاز</label>
+                <select id="serviceKind">
+                  <option value="1500000">اصلاح فرمول و پاکسازی فایل موجود</option>
+                  <option value="3200000" selected>طراحی فایل انبار، فروش یا حسابداری</option>
+                  <option value="4800000">داشبورد مدیریتی و سیستم چندشیته</option>
                 </select>
               </div>
-
               <div>
-                <label for="complexity">سطح پیچیدگی و امکانات</label>
-                <select id="complexity">
-                  <option value="1">استاندارد (جداول و فرمول‌های اصلی)</option>
-                  <option value="1.4" selected>پیشرفته (داشبورد، نمودار و اعتبارسنجی داده)</option>
-                  <option value="1.8">جامع (چند شیت متصل، گزارش‌ساز و خودکارسازی)</option>
+                <label for="scopeLevel">سطح امکانات و جزئیات</label>
+                <select id="scopeLevel">
+                  <option value="1">پایه و استاندارد</option>
+                  <option value="1.35" selected>حرفه‌ای (نمودار، کنترل خطا و گزارش خلاصه)</option>
+                  <option value="1.75">اختصاصی و جامع (گزارش‌ساز کامل و خودکارسازی)</option>
                 </select>
               </div>
             </form>
           </div>
 
-          <div class="price-box">
-            <span>برآورد تقریبی هزینه در اکسل بیس:</span>
-            <div class="price-amount" id="estimatedPrice">۴,۲۰۰,۰۰۰ تومان</div>
-            <p style="color: var(--muted); font-size: 0.9rem;">
-              مبلغ دقیق پس از بررسی جزئیات فایل و نیازهای شما اعلام می‌شود.
+          <div class="estimate-panel">
+            <span style="color:#a7f3d0; font-size:0.9rem; font-weight:700;">برآورد تقریبی در اکسل بیس</span>
+            <div class="estimate-val" id="estimateOutput">۴,۳۲۰,۰۰۰ تومان</div>
+            <p style="color:var(--muted); font-size:0.9rem;">
+              این مبلغ یک برآورد اولیه است و پس از بررسی فایل یا توضیح دقیق نیاز شما نهایی می‌شود.
             </p>
+            <a href="#contact" class="btn btn-primary">ثبت درخواست با این برآورد</a>
           </div>
         </div>
       </div>
@@ -618,48 +789,40 @@
 
     <section id="contact">
       <div class="container">
-        <div class="section-head">
+        <div class="sec-head">
           <h2>ثبت سفارش و تماس با اکسل بیس</h2>
-          <p>جزئیات پروژه را بنویسید یا مستقیم تماس بگیرید</p>
+          <p>مشخصات را پر کنید تا پیام شما مستقیم در واتساپ آماده ارسال شود یا تماس بگیرید</p>
         </div>
-
         <div class="two-col">
           <div class="card">
-            <form class="order-form" onsubmit="submitOrder(event)">
+            <form class="form-stack" onsubmit="sendToWhatsApp(event)">
               <div>
-                <label for="clientName">نام و نام خانوادگی</label>
-                <input id="clientName" type="text" required placeholder="مثلاً: علی رضایی" />
+                <label for="fullName">نام شما</label>
+                <input id="fullName" type="text" required placeholder="نام و نام خانوادگی" />
               </div>
-
               <div>
-                <label for="clientPhone">شماره تماس شما</label>
-                <input id="clientPhone" type="tel" required placeholder="09..." />
+                <label for="userPhone">شماره تماس شما</label>
+                <input id="userPhone" type="tel" required placeholder="09..." />
               </div>
-
               <div>
-                <label for="clientDesc">توضیح کوتاه نیاز اکسل</label>
-                <textarea id="clientDesc" rows="4" required placeholder="چه فایل یا گزارشی نیاز دارید؟"></textarea>
+                <label for="projectDetails">شرح پروژه یا مشکل فایل اکسل</label>
+                <textarea id="projectDetails" rows="4" required placeholder="چه فایل، جدول یا گزارشی نیاز دارید؟"></textarea>
               </div>
-
-              <button type="submit" class="btn btn-primary">آماده‌سازی درخواست سفارش</button>
-              <div class="msg-success" id="orderSuccess">
-                درخواست شما ثبت شد. برای هماهنگی سریع‌تر می‌توانید با شماره <strong>09335310974</strong> تماس بگیرید.
-              </div>
+              <button type="submit" class="btn btn-primary">ارسال سفارش به واتساپ اکسل بیس</button>
             </form>
           </div>
 
-          <div class="contact-box">
-            <h3>راه‌های ارتباط مستقیم</h3>
-            <p style="color: var(--muted); font-size: 0.95rem;">
-              برای مشاوره سریع، ارسال مشخصات پروژه یا هماهنگی تحویل فایل با اکسل بیس تماس بگیرید:
-            </p>
+          <div class="card" style="display:grid; gap:16px;">
+            <h3>ارتباط مستقیم با اکسل بیس</h3>
+            <p>برای مشاوره، اعلام جزئیات پروژه یا هماهنگی سریع می‌توانید مستقیم تماس بگیرید یا پیام بفرستید.</p>
             <div>
-              <span style="display:block; color:var(--muted); font-size:0.88rem;">شماره تماس مستقیم:</span>
-              <a href="tel:09335310974" class="phone-link">09335310974</a>
+              <span style="font-size:0.84rem; color:var(--muted); display:block;">شماره تماس و واتساپ:</span>
+              <a href="tel:09335310974" class="contact-highlight">09335310974</a>
             </div>
-            <p style="color: var(--muted); font-size: 0.9rem;">
-              برند: <strong>اکسل بیس (ExcelBase)</strong>
-            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="tel:09335310974" class="btn btn-ghost">تماس تلفنی</a>
+              <a href="https://wa.me/989335310974" target="_blank" rel="noopener" class="btn btn-primary">چت در واتساپ</a>
+            </div>
           </div>
         </div>
       </div>
@@ -668,36 +831,37 @@
 
   <footer>
     <div class="container">
-      تمامی حقوق برای <strong>اکسل بیس</strong> محفوظ است | تلفن تماس: <strong>09335310974</strong>
+      <strong>اکسل بیس (ExcelBase)</strong> • خدمات تخصصی اکسل، داشبورد و گزارش‌سازی | تماس: <strong>09335310974</strong>
     </div>
   </footer>
 
   <script>
-    function showSample(key, btn) {
+    function switchTab(name, el) {
       ["sales", "inventory", "cashflow"].forEach(id => {
-        document.getElementById("sample-" + id).style.display = id === key ? "block" : "none";
+        document.getElementById("tab-" + id).style.display = id === name ? "block" : "none";
       });
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      el.classList.add("active");
     }
 
-    function formatPersianNumber(num) {
-      return Math.round(num).toLocaleString("fa-IR");
+    function updateEstimate() {
+      const base = Number(document.getElementById("serviceKind").value);
+      const mult = Number(document.getElementById("scopeLevel").value);
+      const result = Math.round(base * mult).toLocaleString("fa-IR");
+      document.getElementById("estimateOutput").textContent = result + " تومان";
     }
 
-    function calculatePrice() {
-      const base = Number(document.getElementById("projectType").value);
-      const mult = Number(document.getElementById("complexity").value);
-      const total = base * mult;
-      document.getElementById("estimatedPrice").textContent = formatPersianNumber(total) + " تومان";
-    }
-
-    function submitOrder(e) {
+    function sendToWhatsApp(e) {
       e.preventDefault();
-      document.getElementById("orderSuccess").style.display = "block";
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("userPhone").value.trim();
+      const details = document.getElementById("projectDetails").value.trim();
+      const text = `سلام، سفارش جدید از سایت اکسل بیس:\nنام: ${name}\nشماره تماس: ${phone}\nتوضیحات: ${details}`;
+      const url = `https://wa.me/989335310974?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener");
     }
 
-    calculatePrice();
+    updateEstimate();
   </script>
 </body>
 </html>
