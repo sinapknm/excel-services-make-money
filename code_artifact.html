@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متخصص اکسل و داشبوردهای مدیریتی | طراحی فایل‌های هوشمند کسب‌وکار</title>
+    <!-- بارگذاری Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- بارگذاری فونت وزیرمتن از CDN -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- پیکربندی فونت و رنگ‌های اختصاصی در Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        excel: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-excel-600 selection:text-white">
+
+    <!-- نوار ناوبری بالا (Navbar) -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- لوگو و نام برند -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-excel-700 to-excel-900 flex items-center justify-center text-white shadow-md shadow-excel-900/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-slate-900 tracking-tight">اکسل‌پرو</span>
+                        <span class="block text-xs text-excel-700 font-medium">هوشمندسازی داده‌های کسب‌وکار</span>
+                    </div>
+                </a>
+
+                <!-- منوی دسکتاپ -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#services" class="hover:text-excel-700 transition-colors">خدمات تخصصی</a>
+                    <a href="#portfolio" class="hover:text-excel-700 transition-colors">نمونه کارهای زنده</a>
+                    <a href="#estimator" class="hover:text-excel-700 transition-colors">محاسبه هزینه</a>
+                    <a href="#faq" class="hover:text-excel-700 transition-colors">سوالات متداول</a>
+                </nav>
+
+                <!-- دکمه اقدام و دکمه منوی موبایل -->
+                <div class="flex items-center gap-3">
+                    <a href="#order" class="hidden sm:inline-flex items-center gap-2 bg-excel-800 hover:bg-excel-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm shadow-excel-900/20 transition-all hover:-translate-y-0.5">
+                        <span>ثبت سفارش</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="باز کردن منو" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- منوی کشویی موبایل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2">
+            <a href="#services" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-excel-50 hover:text-excel-800">خدمات تخصصی</a>
+            <a href="#portfolio" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-excel-50 hover:text-excel-800">نمونه کارهای زنده</a>
+            <a href="#estimator" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-excel-50 hover:text-excel-800">محاسبه هزینه</a>
+            <a href="#faq" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-excel-50 hover:text-excel-800">سوالات متداول</a>
+            <a href="#order" class="block text-center mt-3 bg-excel-800 text-white text-sm font-bold px-4 py-3 rounded-xl">ثبت سفارش اختصاصی</a>
+        </div>
+    </header>
+
+    <!-- بخش معرفی (Hero Section) -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- متن معرفی -->
+                <div class="lg:col-span-7 space-y-7 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 bg-excel-100/80 border border-excel-200 text-excel-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                        <span class="w-2 h-2 rounded-full bg-excel-600 animate-pulse"></span>
+                        <span>بدون نیاز به نرم‌افزارهای گران و پیچیده حسابداری</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight">
+                        مدیریت دقیق فروش، انبار و سود کسب‌وکار با
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-excel-700 to-emerald-500">فایل‌های هوشمند اکسل</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        فایل‌های شلوغ و محاسبات دستی را کنار بگذارید. من برای فروشگاه‌ها، شرکت‌ها و مدیران، سیستم‌های اختصاصی، خودکار و بدون خطا در محیط اکسل طراحی می‌کنم تا با یک کلیک تصویر شفافی از وضعیت مالی خود داشته باشید.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-excel-800 hover:bg-excel-900 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-excel-900/20 transition-all hover:-translate-y-0.5">
+                            <span>مشاهده دمو و نمونه کارها</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                        </a>
+                        <a href="#order" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold px-7 py-4 rounded-2xl transition-colors">
+                            <span>دریافت مشاوره رایگان</span>
+                        </a>
+                    </div>
+
+                    <!-- آمار کوتاه اعتمادسازی -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-excel-800">۱۰۰٪</div>
+                            <div class="text-xs text-slate-500 font-medium mt-0.5">محاسبات خودکار و دقیق</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-excel-800">۲۴ تا ۷۲ ساعته</div>
+                            <div class="text-xs text-slate-500 font-medium mt-0.5">تحویل سریع فایل آماده</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-black text-excel-800">پشتیبانی</div>
+                            <div class="text-xs text-slate-500 font-medium mt-0.5">آموزش و اصلاح رایگان</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- پیش‌نمایش گرافیکی شیت اکسل در سمت چپ -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl shadow-slate-900/10 overflow-hidden">
+                        <!-- هدر پنجره شبیه‌سازی اکسل -->
+                        <div class="bg-excel-900 text-white px-5 py-3.5 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                <span class="text-xs font-medium text-emerald-100 mr-2">Dashboard_Mali_1405.xlsx</span>
+                            </div>
+                            <span class="text-[11px] bg-excel-800 px-2.5 py-1 rounded-md text-emerald-200 font-mono">=SUMIFS(...)</span>
+                        </div>
+
+                        <!-- نوار فرمول -->
+                        <div class="bg-slate-100 border-b border-slate-200 px-4 py-2 flex items-center gap-3 text-xs">
+                            <span class="font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">fx</span>
+                            <span class="font-mono text-slate-700 truncate" dir="ltr">=XLOOKUP(B4, Products[Code], Products[Profit])</span>
+                        </div>
+
+                        <!-- محتوای داشبورد مینیاتوری -->
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-excel-50 border border-excel-200/70 p-3.5 rounded-2xl">
+                                    <div class="text-xs text-excel-800 font-semibold">فروش خالص ماه</div>
+                                    <div class="text-lg font-black text-slate-900 mt-1">۴۸۵,۲۰۰,۰۰۰ <span class="text-[11px] font-normal text-slate-500">تومان</span></div>
+                                    <div class="text-[11px] text-emerald-700 font-bold mt-1">▲ ۱۸.۴٪ رشد نسبت به ماه قبل</div>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl">
+                                    <div class="text-xs text-slate-600 font-semibold">حاشیه سود واقعی</div>
+                                    <div class="text-lg font-black text-slate-900 mt-1">۳۲.۵٪</div>
+                                    <div class="text-[11px] text-slate-500 font-medium mt-1">پس از کسر هزینه‌های جاری</div>
+                                </div>
+                            </div>
+
+                            <!-- نمودار میله‌ای ساده CSS -->
+                            <div class="bg-slate-50 border border-slate-200/80 p-4 rounded-2xl">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-xs font-bold text-slate-700">روند درآمد ۶ ماه اخیر</span>
+                                    <span class="text-[11px] text-excel-700 font-semibold">به‌روزرسانی خودکار</span>
+                                </div>
+                                <div class="flex items-end justify-between gap-2 h-24 pt-2">
+                                    <div class="w-full bg-excel-200 rounded-t-lg h-[45%]" title="فروردین"></div>
+                                    <div class="w-full bg-excel-300 rounded-t-lg h-[60%]" title="اردیبهشت"></div>
+                                    <div class="w-full bg-excel-400 rounded-t-lg h-[52%]" title="خرداد"></div>
+                                    <div class="w-full bg-excel-500 rounded-t-lg h-[75%]" title="تیر"></div>
+                                    <div class="w-full bg-excel-600 rounded-t-lg h-[84%]" title="مرداد"></div>
+                                    <div class="w-full bg-excel-800 rounded-t-lg h-[100%]" title="شهریور"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] text-slate-400 mt-2 px-1">
+                                    <span>فروردین</span>
+                                    <span>اردیبهشت</span>
+                                    <span>خرداد</span>
+                                    <span>تیر</span>
+                                    <span>مرداد</span>
+                                    <span>شهریور</span>
+                                </div>
+                            </div>
+
+                            <!-- هشدار انبار -->
+                            <div class="flex items-center justify-between bg-amber-50 border border-amber-200 px-3.5 py-2.5 rounded-xl text-xs">
+                                <div class="flex items-center gap-2 text-amber-900 font-semibold">
+                                    <span>⚠️ هشدار انبار:</span>
+                                    <span>۳ کالا به نقطه سفارش رسیده‌اند</span>
+                                </div>
+                                <span class="text-[11px] bg-amber-200/70 text-amber-900 px-2 py-0.5 rounded font-bold">بررسی</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش خدمات تخصصی (Services) -->
+    <section id="services" class="py-20 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-excel-700 bg-excel-50 px-3 py-1.5 rounded-full">خدمات قابل ارائه</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-4">چه کارهایی در اکسل برای شما انجام می‌دهم؟</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3">تمامی فایل‌ها متناسب با نیاز دقیق کسب‌وکار شما، با ظاهر ساده، فرمول‌های قفل‌شده و راهنمای استفاده تحویل داده می‌شوند.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- کارت ۱ -->
+                <div class="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/90 hover:border-excel-500/50 hover:shadow-xl hover:shadow-excel-900/5 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-excel-100 text-excel-800 flex items-center justify-center mb-5 group-hover:bg-excel-800 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2.5">فایل حسابداری و دخل‌وخرج</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        ثبت هزینه‌ها، درآمدها، چک‌ها، اقساط و محاسبه خودکار سود خالص ماهانه بدون نیاز به دانش پیچیده حسابداری.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-1.5 border-t border-slate-200 pt-3">
+                        <li>✓ تراز سود و زیان خودکار</li>
+                        <li>✓ مدیریت بدهکاران و بستانکاران</li>
+                    </ul>
+                </div>
+
+                <!-- کارت ۲ -->
+                <div class="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/90 hover:border-excel-500/50 hover:shadow-xl hover:shadow-excel-900/5 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-excel-100 text-excel-800 flex items-center justify-center mb-5 group-hover:bg-excel-800 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2.5">سیستم انبارداری و موجودی</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        ثبت ورود و خروج کالا با محاسبه آنی موجودی لحظه‌ای، ارزش ریالی انبار و نمایش هشدار رنگی هنگام اتمام کالا.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-1.5 border-t border-slate-200 pt-3">
+                        <li>✓ هشدار هوشمند نقطه سفارش</li>
+                        <li>✓ کاردکس دقیق هر کالا</li>
+                    </ul>
+                </div>
+
+                <!-- کارت ۳ -->
+                <div class="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/90 hover:border-excel-500/50 hover:shadow-xl hover:shadow-excel-900/5 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-excel-100 text-excel-800 flex items-center justify-center mb-5 group-hover:bg-excel-800 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2.5">داشبورد گزارش فروش و سود</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        تبدیل داده‌های خام فروش به نمودارهای تعاملی و جدول‌های مدیریتی برای شناخت پرفروش‌ترین کالاها و مشتریان.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-1.5 border-t border-slate-200 pt-3">
+                        <li>✓ فیلتر سریع بر اساس ماه و فروشنده</li>
+                        <li>✓ گزارش‌های آماده ارائه به مدیر</li>
+                    </ul>
+                </div>
+
+                <!-- کارت ۴ -->
+                <div class="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/90 hover:border-excel-500/50 hover:shadow-xl hover:shadow-excel-900/5 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-excel-100 text-excel-800 flex items-center justify-center mb-5 group-hover:bg-excel-800 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2.5">تمیزسازی داده و فرمول‌نویسی</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        اصلاح فایل‌های خراب، ادغام چند فایل اکسل، حذف تکراری‌ها و نوشتن فرمول‌های پیشرفته برای خودکارسازی کارهای تکراری.
+                    </p>
+                    <ul class="text-xs text-slate-500 space-y-1.5 border-t border-slate-200 pt-3">
+                        <li>✓ رفع خطاهای #N/A و #VALUE</li>
+                        <li>✓ یکپارچه‌سازی خروجی نرم‌افزارها</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش نمونه کارهای تعاملی (Interactive Portfolio / Live Preview) -->
+    <section id="portfolio" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-excel-700 bg-excel-100 px-3 py-1.5 rounded-full">پیش‌نمایش تعاملی فایل‌ها</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-4">نمونه کارهای اجرایی را زنده بررسی کنید</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3">روی هر کدام از تب‌های زیر کلیک کنید تا ساختار جدول، فرمول‌ها و خروجی واقعی آن فایل را ببینید.</p>
+            </div>
+
+            <!-- دکمه‌های انتخاب نمونه کار -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8" role="tablist">
+                <button onclick="switchDemo('sales')" id="tab-sales" class="demo-tab active bg-excel-800 text-white font-bold text-sm px-5 py-3 rounded-2xl shadow-md transition-all">
+                    ۱. مدیریت فروش و سود فروشگاه
+                </button>
+                <button onclick="switchDemo('inventory')" id="tab-inventory" class="demo-tab bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 font-bold text-sm px-5 py-3 rounded-2xl transition-all">
+                    ۲. انبارداری و هشدار موجودی
+                </button>
+                <button onclick="switchDemo('installments')" id="tab-installments" class="demo-tab bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 font-bold text-sm px-5 py-3 rounded-2xl transition-all">
+                    ۳. پیگیری اقساط و بدهکاران
+                </button>
+            </div>
+
+            <!-- باکس نمایش دمو -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+                <!-- نوار بالای جدول اکسل -->
+                <div class="bg-slate-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 id="demo-title" class="font-bold text-base sm:text-lg text-emerald-300">فایل جامع مدیریت فروش، هزینه و سود خالص</h3>
+                        <p id="demo-desc" class="text-xs text-slate-300 mt-1">مناسب برای فروشگاه‌ها و آنلاین‌شاپ‌ها؛ محاسبه خودکار سود هر فاکتور و جمع فروش روزانه.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="demo-formula" class="text-xs font-mono bg-slate-800 border border-slate-700 text-emerald-400 px-3 py-1.5 rounded-lg" dir="ltr">=SUMIFS(Profit, Month, "1405/06")</span>
+                    </div>
+                </div>
+
+                <!-- جدول نمونه واکنش‌گرا -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead id="demo-thead" class="bg-excel-50 border-b border-excel-200 text-excel-950 text-xs sm:text-sm font-extrabold">
+                            <!-- توسط جاوااسکریپت پر می‌شود -->
+                        </thead>
+                        <tbody id="demo-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-700">
+                            <!-- توسط جاوااسکریپت پر می‌شود -->
+                        </tbody>
+                        <tfoot id="demo-tfoot" class="bg-slate-100 border-t-2 border-slate-300 font-bold text-xs sm:text-sm text-slate-900">
+                            <!-- توسط جاوااسکریپت پر می‌شود -->
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- فوتر باکس دمو -->
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div id="demo-features" class="flex flex-wrap gap-2 text-xs text-slate-600">
+                        <!-- ویژگی‌های کلیدی این دمو -->
+                    </div>
+                    <a href="#order" onclick="prefillOrderFromDemo()" class="w-full sm:w-auto text-center bg-excel-700 hover:bg-excel-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition-colors">
+                        سفارش نسخه اختصاصی این فایل
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش محاسبه‌گر تخمین هزینه و زمان (Interactive Estimator) -->
+    <section id="estimator" class="py-20 bg-white border-y border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-excel-700 bg-excel-50 px-3 py-1.5 rounded-full">شفافیت قیمت‌گذاری</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-4">برآورد سریع هزینه و زمان انجام پروژه</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3">نوع فایل و امکانات مورد نیازتان را انتخاب کنید تا حدود هزینه و زمان تحویل را بلافاصله ببینید.</p>
+            </div>
+
+            <div class="bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- انتخاب‌گرها -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <label for="project-type" class="block text-sm font-bold text-slate-800 mb-2">۱. نوع فایل یا خدمت مورد نیاز:</label>
+                            <select id="project-type" onchange="calculateEstimate()" class="w-full bg-white border border-slate-300 rounded-2xl px-4 py-3.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-excel-600 focus:ring-2 focus:ring-excel-500/20">
+                                <option value="600000" data-days="1">فایل ساده ثبت دخل‌وخرج یا لیست مشتریان</option>
+                                <option value="1200000" data-days="2" selected>سیستم کامل انبارداری یا مدیریت فروش و سود</option>
+                                <option value="1800000" data-days="3">داشبورد مدیریتی با نمودارهای تعاملی و گزارش‌گیری</option>
+                                <option value="900000" data-days="1">تمیزسازی داده‌ها، ادغام فایل‌ها و رفع خطای فرمول</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2">۲. سطح امکانات و گزارش‌ها:</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="complexity" value="1" data-extra-days="0" checked onchange="calculateEstimate()" class="peer sr-only">
+                                    <div class="p-3.5 rounded-2xl bg-white border border-slate-300 peer-checked:border-excel-700 peer-checked:bg-excel-50 text-center transition-all">
+                                        <div class="text-sm font-bold text-slate-900">استاندارد</div>
+                                        <div class="text-[11px] text-slate-500 mt-0.5">فرمول‌های پایه و جدول</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="complexity" value="1.35" data-extra-days="1" onchange="calculateEstimate()" class="peer sr-only">
+                                    <div class="p-3.5 rounded-2xl bg-white border border-slate-300 peer-checked:border-excel-700 peer-checked:bg-excel-50 text-center transition-all">
+                                        <div class="text-sm font-bold text-slate-900">حرفه‌ای</div>
+                                        <div class="text-[11px] text-slate-500 mt-0.5">نمودار + هشدار رنگی</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="complexity" value="1.7" data-extra-days="2" onchange="calculateEstimate()" class="peer sr-only">
+                                    <div class="p-3.5 rounded-2xl bg-white border border-slate-300 peer-checked:border-excel-700 peer-checked:bg-excel-50 text-center transition-all">
+                                        <div class="text-sm font-bold text-slate-900">پیشرفته</div>
+                                        <div class="text-[11px] text-slate-500 mt-0.5">اتوماسیون و چند شیته</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-1">
+                            <input type="checkbox" id="urgent-delivery" onchange="calculateEstimate()" class="w-5 h-5 rounded text-excel-700 focus:ring-excel-600 border-slate-300">
+                            <label for="urgent-delivery" class="text-sm font-semibold text-slate-700 cursor-pointer">
+                                نیاز به تحویل فوری (اولویت بالا - زیر ۲۴ ساعت)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- کارت نتیجه برآورد -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-excel-800 to-excel-950 text-white rounded-3xl p-7 shadow-xl">
+                        <div class="text-xs font-semibold text-emerald-200 uppercase tracking-wide">برآورد تقریبی پروژه شما</div>
+                        <div class="mt-4 pb-5 border-b border-excel-700/80">
+                            <div class="text-sm text-emerald-100">هزینه تخمینی:</div>
+                            <div id="est-price" class="text-3xl font-black mt-1">۱,۲۰۰,۰۰۰ <span class="text-sm font-normal text-emerald-200">تومان</span></div>
+                        </div>
+                        <div class="mt-5 flex items-center justify-between text-sm">
+                            <span class="text-emerald-100">زمان تحویل تخمینی:</span>
+                            <span id="est-time" class="font-extrabold bg-excel-700/70 px-3 py-1 rounded-lg">۲ روز کاری</span>
+                        </div>
+                        <p class="text-[11px] text-emerald-200/80 mt-4 leading-relaxed">
+                            * قیمت نهایی پس از بررسی دقیق جزئیات فایل شما اعلام می‌شود. مشاوره اولیه کاملاً رایگان است.
+                        </p>
+                        <a href="#order" onclick="transferEstimateToForm()" class="mt-6 block w-full text-center bg-white hover:bg-emerald-50 text-excel-900 font-extrabold text-sm py-3.5 rounded-xl transition-colors">
+                            ثبت سفارش با همین مشخصات
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش سوالات متداول (FAQ) -->
+    <section id="faq" class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900">سوالات متداول مشتریان</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">پاسخ به پرتکرارترین سوال‌ها درباره نحوه سفارش و تحویل فایل‌های اکسل</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                    <h3 class="font-extrabold text-slate-900 text-base">اگر کار با اکسل را خیلی بلد نباشم، می‌توانم از فایل استفاده کنم؟</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        بله کاملاً. فایل‌ها طوری طراحی می‌شوند که شما فقط اطلاعات روزانه را در ستون‌های مشخص‌شده وارد می‌کنید و تمام فرمول‌ها و گزارش‌ها قفل و محافظت‌شده هستند تا ناخواسته تغییر نکنند. همچنین یک راهنمای کوتاه همراه فایل ارسال می‌شود.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                    <h3 class="font-extrabold text-slate-900 text-base">فایل‌ها روی چه نسخه‌ای از اکسل یا Google Sheets اجرا می‌شوند؟</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        پیش از شروع کار، نسخه اکسل سیستم شما (مثلاً 2016، 2019، 2021 یا Google Sheets) را می‌پرسم و از فرمول‌هایی استفاده می‌کنم که دقیقاً روی سیستم شما بدون هیچ خطایی اجرا شوند.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                    <h3 class="font-extrabold text-slate-900 text-base">اگر بعد از تحویل فایل نیاز به تغییر جزئی داشتم چطور؟</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        تا ۱۴ روز پس از تحویل نهایی، هرگونه رفع اشکال یا اصلاح جزئی طبق توافق اولیه به‌صورت کاملاً رایگان انجام می‌شود.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش ثبت سفارش و تماس (Contact & Order Form) -->
+    <section id="order" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- اطلاعات تماس و مراحل کار -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-excel-700 bg-excel-50 px-3 py-1.5 rounded-full">شروع همکاری</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">سفارش فایل اختصاصی یا دریافت مشاوره</h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        کافی است توضیح کوتاهی درباره کسب‌وکار و چیزی که در اکسل نیاز دارید بنویسید. در کمتر از چند ساعت برای بررسی جزئیات و اعلام زمان دقیق با شما تماس می‌گیرم.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-excel-100 text-excel-800 flex items-center justify-center shrink-0 font-bold">۱</div>
+                            <div>
+                                <div class="font-bold text-slate-900 text-sm">ارسال توضیحات نیاز شما</div>
+                                <div class="text-xs text-slate-500 mt-1">پر کردن فرم روبرو یا ارسال پیام در تلگرام/واتساپ</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-excel-100 text-excel-800 flex items-center justify-center shrink-0 font-bold">۲</div>
+                            <div>
+                                <div class="font-bold text-slate-900 text-sm">طراحی نمونه اولیه و تایید شما</div>
+                                <div class="text-xs text-slate-500 mt-1">چیدن ساختار ستون‌ها و فرمول‌های محاسباتی</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-excel-100 text-excel-800 flex items-center justify-center shrink-0 font-bold">۳</div>
+                            <div>
+                                <div class="font-bold text-slate-900 text-sm">تحویل فایل نهایی + آموزش کار با آن</div>
+                                <div class="text-xs text-slate-500 mt-1">آماده استفاده فوری در کسب‌وکار شما</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- راه‌های ارتباط مستقیم -->
+                    <div class="pt-4 border-t border-slate-200 space-y-2 text-sm">
+                        <div class="font-bold text-slate-800">راه‌های ارتباط سریع:</div>
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <span class="inline-flex items-center gap-2 bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold">
+                                📱 تلگرام و واتساپ: ۰۹۱۲۰۰۰۰۰۰۰
+                            </span>
+                            <span class="inline-flex items-center gap-2 bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold">
+                                ✉️ ایمیل: info@excelpro-ir.ir
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فرم ثبت سفارش -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-9 shadow-sm">
+                        <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-name" class="block text-xs font-bold text-slate-700 mb-2">نام و نام خانوادگی *</label>
+                                    <input type="text" id="client-name" required placeholder="مثلاً: علی محمدی" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-excel-600 focus:ring-2 focus:ring-excel-500/20">
+                                </div>
+                                <div>
+                                    <label for="client-phone" class="block text-xs font-bold text-slate-700 mb-2">شماره تماس یا آیدی تلگرام *</label>
+                                    <input type="text" id="client-phone" required placeholder="مثلاً: ۰۹۱۲۳۴۵۶۷۸۹" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-excel-600 focus:ring-2 focus:ring-excel-500/20">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="order-subject" class="block text-xs font-bold text-slate-700 mb-2">موضوع پروژه</label>
+                                <input type="text" id="order-subject" placeholder="مثلاً: طراحی فایل انبارداری و فروش فروشگاه" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-excel-600 focus:ring-2 focus:ring-excel-500/20">
+                            </div>
+
+                            <div>
+                                <label for="order-details" class="block text-xs font-bold text-slate-700 mb-2">توضیحات نیاز شما *</label>
+                                <textarea id="order-details" rows="4" required placeholder="بنویسید چه اطلاعاتی را می‌خواهید ثبت کنید و چه خروجی یا گزارشی برایتان مهم است..." class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-excel-600 focus:ring-2 focus:ring-excel-500/20"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-excel-800 hover:bg-excel-900 text-white font-extrabold text-sm sm:text-base py-4 rounded-2xl shadow-lg shadow-excel-900/15 transition-all hover:-translate-y-0.5">
+                                ارسال درخواست و دریافت مشاوره رایگان
+                            </button>
+                        </form>
+
+                        <!-- باکس پیام تایید پس از ارسال فرم (جایگزین alert) -->
+                        <div id="order-success-box" class="hidden mt-6 bg-emerald-50 border border-emerald-300 rounded-2xl p-5 text-emerald-950">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold">✓</div>
+                                <div>
+                                    <h4 class="font-extrabold text-base">درخواست شما با موفقیت ثبت شد!</h4>
+                                    <p id="order-success-text" class="text-sm text-emerald-800 mt-1 leading-relaxed"></p>
+                                    <button onclick="resetOrderForm()" class="mt-3 text-xs font-bold text-excel-800 underline hover:text-excel-950">
+                                        ثبت یک درخواست جدید
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر (Footer) -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 text-white font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-excel-500"></span>
+                <span>اکسل‌پرو — طراحی سیستم‌های هوشمند اکسل و داشبوردهای مدیریتی</span>
+            </div>
+            <div>
+                © ۱۴۰۵ تمامی حقوق محفوظ است.
+            </div>
+        </div>
+    </footer>
+
+    <!-- اسکریپت‌های تعاملی صفحه -->
+    <script>
+        // باز و بسته کردن منوی موبایل
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // بستن منوی موبایل هنگام کلیک روی لینک‌ها
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // داده‌های نمونه کارهای زنده (Live Portfolio Demos)
+        const demos = {
+            sales: {
+                title: 'فایل جامع مدیریت فروش، هزینه و سود خالص',
+                desc: 'مناسب برای فروشگاه‌ها و آنلاین‌شاپ‌ها؛ محاسبه خودکار سود هر فاکتور و جمع فروش روزانه.',
+                formula: '=SUMIFS(Profit_Col, Status_Col, "تسویه شده")',
+                headers: ['شماره فاکتور', 'نام کالا', 'تعداد', 'مبلغ فروش (تومان)', 'قیمت تمام‌شده', 'سود خالص', 'وضعیت'],
+                rows: [
+                    ['INV-1041', 'هدفون بی‌سیم مدل Pro', '۲', '۴,۸۰۰,۰۰۰', '۳,۴۰۰,۰۰۰', '۱,۴۰۰,۰۰۰', '<span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-bold">تسویه شده</span>'],
+                    ['INV-1042', 'ساعت هوشمند سری ۹', '۱', '۶,۲۰۰,۰۰۰', '۴,۵۰۰,۰۰۰', '۱,۷۰۰,۰۰۰', '<span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-bold">تسویه شده</span>'],
+                    ['INV-1043', 'پاوربانک ۲۰۰۰۰ میلی‌آمپر', '۳', '۴,۵۰۰,۰۰۰', '۳,۱۵۰,۰۰۰', '۱,۳۵۰,۰۰۰', '<span class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full text-xs font-bold">در انتظار واریز</span>'],
+                    ['INV-1044', 'کابل شارژ سریع تایپ C', '۵', '۱,۷۵۰,۰۰۰', '۱,۰۰۰,۰۰۰', '۷۵۰,۰۰۰', '<span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-bold">تسویه شده</span>']
+                ],
+                footer: ['جمع کل', '۴ فاکتور', '۱۱ عدد', '۱۷,۲۵۰,۰۰۰', '۱۲,۰۵۰,۰۰۰', '۵,۲۰۰,۰۰۰ تومان', '۳۰.۱٪ حاشیه سود'],
+                features: ['✓ محاسبه خودکار سود هر ردیف', '✓ تفکیک فروش نقدی و اعتباری', '✓ گزارش ماهانه با یک کلیک']
+            },
+            inventory: {
+                title: 'سیستم انبارداری هوشمند با هشدار نقطه سفارش',
+                desc: 'کنترل لحظه‌ای ورود و خروج کالا و نمایش خودکار وضعیت موجودی برای جلوگیری از کسری انبار.',
+                formula: '=IF(Current_Stock <= Min_Limit, "نیاز به سفارش", "موجود")',
+                headers: ['کد کالا', 'شرح کالا', 'موجودی اولیه', 'ورودی', 'خروجی', 'موجودی فعلی', 'وضعیت انبار'],
+                rows: [
+                    ['PRD-01', 'کاغذ A4 بسته ۵۰۰ برگ', '۱۲۰', '۵۰', '۱۴۵', '۲۵', '<span class="bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full text-xs font-bold">⚠️ نیاز به سفارش</span>'],
+                    ['PRD-02', 'تونر پرینتر لیزری', '۴۰', '۲۰', '۱۸', '۴۲', '<span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-bold">موجودی کافی</span>'],
+                    ['PRD-03', 'پوشه دکمه‌دار ضخیم', '۳۰۰', '۰', '۲۶۵', '۳۵', '<span class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full text-xs font-bold">نزدیک به اتمام</span>'],
+                    ['PRD-04', 'خودکار آبی جعبه ۵۰ عددی', '۸۵', '۴۰', '۳۰', '۹۵', '<span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-bold">موجودی کافی</span>']
+                ],
+                footer: ['خلاصه انبار', '۴ گروه کالایی', '۵۴۵', '۱۱۰', '۴۵۸', '۱۹۷ واحد', '۱ کالای بحرانی'],
+                features: ['✓ فرمول‌دهی شرطی (Conditional Formatting)', '✓ ثبت جداگانه شیت ورود و خروج', '✓ جستجوی سریع کد کالا']
+            },
+            installments: {
+                title: 'دفترچه هوشمند پیگیری اقساط، چک‌ها و بدهکاران',
+                desc: 'محاسبه خودکار مانده‌حساب هر مشتری و نمایش روزهای مانده یا تاخیر سررسید اقساط.',
+                formula: '=IF(Today() > Due_Date, Today() - Due_Date & " روز تاخیر", "در موعد")',
+                headers: ['نام مشتری', 'مبلغ کل قرارداد', 'پرداخت‌شده', 'مانده بدهی', 'سررسید قسط بعدی', 'وضعیت سررسید'],
+                rows: [
+                    ['شرکت آریا تجارت', '۴۵,۰۰۰,۰۰۰', '۳۰,۰۰۰,۰۰۰', '۱۵,۰۰۰,۰۰۰', '۱۴۰۵/۰۷/۰۵', '<span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-bold">۵ روز مانده</span>'],
+                    ['فروشگاه نگین', '۲۲,۰۰۰,۰۰۰', '۱۰,۰۰۰,۰۰۰', '۱۲,۰۰۰,۰۰۰', '۱۴۰۵/۰۶/۲۵', '<span class="bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full text-xs font-bold">۴ روز تاخیر</span>'],
+                    ['آقای رضا کریمی', '۱۸,۰۰۰,۰۰۰', '۱۸,۰۰۰,۰۰۰', '۰', '—', '<span class="bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full text-xs font-bold">تسویه کامل</span>'],
+                    ['مهندس سارا نوری', '۳۶,۰۰۰,۰۰۰', '۲۴,۰۰۰,۰۰۰', '۱۲,۰۰۰,۰۰۰', '۱۴۰۵/۰۷/۱۲', '<span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-xs font-bold">۱۲ روز مانده</span>']
+                ],
+                footer: ['جمع کل حساب‌ها', '۱۲۱,۰۰۰,۰۰۰', '۸۲,۰۰۰,۰۰۰', '۳۹,۰۰۰,۰۰۰ تومان', '—', '۱ مورد معوق'],
+                features: ['✓ محاسبه خودکار روزهای تاخیر', '✓ مانده‌گیری لحظه‌ای هر مشتری', '✓ جلوگیری از فراموشی سررسیدها']
+            }
+        };
+
+        let currentDemoKey = 'sales';
+
+        // تغییر تب نمونه کار و رندر جدول مربوطه
+        function switchDemo(key) {
+            currentDemoKey = key;
+            const data = demos[key];
+
+            // به‌روزرسانی ظاهر دکمه‌های تب
+            document.querySelectorAll('.demo-tab').forEach(btn => {
+                btn.classList.remove('bg-excel-800', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            const activeBtn = document.getElementById('tab-' + key);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-excel-800', 'text-white', 'shadow-md');
+
+            // پر کردن اطلاعات متنی
+            document.getElementById('demo-title').textContent = data.title;
+            document.getElementById('demo-desc').textContent = data.desc;
+            document.getElementById('demo-formula').textContent = data.formula;
+
+            // پر کردن سرستون‌های جدول
+            const theadHtml = `<tr>${data.headers.map(h => `<th class="px-5 py-3.5 whitespace-nowrap">${h}</th>`).join('')}</tr>`;
+            document.getElementById('demo-thead').innerHTML = theadHtml;
+
+            // پر کردن ردیف‌های جدول
+            const tbodyHtml = data.rows.map(row => `
+                <tr class="hover:bg-excel-50/40 transition-colors">
+                    ${row.map((cell, idx) => `<td class="px-5 py-3.5 whitespace-nowrap ${idx === 0 ? 'font-bold text-slate-900' : ''}">${cell}</td>`).join('')}
+                </tr>
+            `).join('');
+            document.getElementById('demo-tbody').innerHTML = tbodyHtml;
+
+            // پر کردن فوتر جدول
+            const tfootHtml = `<tr>${data.footer.map(f => `<td class="px-5 py-3.5 whitespace-nowrap">${f}</td>`).join('')}</tr>`;
+            document.getElementById('demo-tfoot').innerHTML = tfootHtml;
+
+            // پر کردن ویژگی‌های پایین جدول
+            document.getElementById('demo-features').innerHTML = data.features.map(feat => `<span class="bg-white border border-slate-200 px-3 py-1 rounded-lg font-medium">${feat}</span>`).join('');
+        }
+
+        // انتقال عنوان نمونه کار انتخاب‌شده به فرم سفارش
+        function prefillOrderFromDemo() {
+            const subjectInput = document.getElementById('order-subject');
+            subjectInput.value = 'سفارش نسخه اختصاصی: ' + demos[currentDemoKey].title;
+        }
+
+        // محاسبه‌گر تخمین هزینه و زمان پروژه
+        function calculateEstimate() {
+            const typeSelect = document.getElementById('project-type');
+            const basePrice = parseInt(typeSelect.value, 10);
+            const baseDays = parseInt(typeSelect.options[typeSelect.selectedIndex].getAttribute('data-days'), 10);
+
+            const selectedComplexity = document.querySelector('input[name="complexity"]:checked');
+            const multiplier = parseFloat(selectedComplexity.value);
+            const extraDays = parseInt(selectedComplexity.getAttribute('data-extra-days'), 10);
+
+            const isUrgent = document.getElementById('urgent-delivery').checked;
+
+            let finalPrice = Math.round((basePrice * multiplier) / 50000) * 50000;
+            let finalDays = baseDays + extraDays;
+
+            if (isUrgent) {
+                finalPrice = Math.round((finalPrice * 1.25) / 50000) * 50000;
+                finalDays = 1;
+            }
+
+            // فرمت فارسی اعداد
+            document.getElementById('est-price').innerHTML = `${finalPrice.toLocaleString('fa-IR')} <span class="text-sm font-normal text-emerald-200">تومان</span>`;
+            document.getElementById('est-time').textContent = isUrgent ? 'فوری (زیر ۲۴ ساعت)' : `${finalDays.toLocaleString('fa-IR')} روز کاری`;
+        }
+
+        // انتقال مشخصات محاسبه‌گر به فرم سفارش
+        function transferEstimateToForm() {
+            const typeSelect = document.getElementById('project-type');
+            const typeText = typeSelect.options[typeSelect.selectedIndex].text;
+            const estPriceText = document.getElementById('est-price').innerText.trim();
+            const estTimeText = document.getElementById('est-time').innerText.trim();
+
+            document.getElementById('order-subject').value = typeText;
+            document.getElementById('order-details').value = `سلام، مایل به سفارش «${typeText}» هستم.\nبرآورد مشاهده‌شده در سایت: ${estPriceText} (${estTimeText}).\nتوضیحات تکمیلی من: `;
+        }
+
+        // مدیریت ارسال فرم سفارش بدون alert
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+
+            const form = document.getElementById('order-form');
+            const successBox = document.getElementById('order-success-box');
+            const successText = document.getElementById('order-success-text');
+
+            successText.textContent = `ممنون ${name} عزیز؛ اطلاعات پروژه شما دریافت شد. به‌زودی از طریق شماره/آیدی (${phone}) برای مشاوره رایگان و هماهنگی جزئیات با شما در ارتباط خواهم بود.`;
+
+            form.classList.add('hidden');
+            successBox.classList.remove('hidden');
+        }
+
+        function resetOrderForm() {
+            const form = document.getElementById('order-form');
+            const successBox = document.getElementById('order-success-box');
+            form.reset();
+            successBox.classList.add('hidden');
+            form.classList.remove('hidden');
+        }
+
+        // مقداردهی اولیه هنگام بارگذاری صفحه
+        window.addEventListener('DOMContentLoaded', () => {
+            switchDemo('sales');
+            calculateEstimate();
+        });
+    </script>
+</body>
+</html>
