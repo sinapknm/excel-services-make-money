@@ -798,27 +798,28 @@
   </script>
 </body>
 </html>
-<script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script>
     const SUITES = {
       sales: {
         label: "فروش و سودآوری",
-        file1Name: "excelbase-01-sales-dashboard.xls",
+        file1Name: "excelbase-01-sales-dashboard.xlsx",
         file1Title: "داشبورد فروش و سودآوری - اکسل بیس",
         c1: "بخش / کانال فروش",
         c2: "فروش کل (تومان)",
         c3: "هزینه / بهای تمام‌شده (تومان)",
-        c4: "سود خالص زنده (فرمول B-C)",
+        c4: "سود خالص زنده",
         rows1: [
           ["فروش سازمانی و عمده", 185000000, 117000000],
           ["فروش آنلاین و شبکه‌های اجتماعی", 140000000, 88000000],
           ["فروش حضوری و نمایندگی", 100000000, 66000000]
         ],
-        file2Name: "excelbase-01-sales-reps-target.xls",
+        file2Name: "excelbase-01-sales-reps-target.xlsx",
         file2Title: "گزارش عملکرد تیم فروش و تارگت - اکسل بیس",
         r2c1: "کارشناس / بخش فروش",
         r2c2: "فروش محقق‌شده (تومان)",
         r2c3: "تارگت تعیین‌شده (تومان)",
-        r2c4: "اختلاف با تارگت (فرمول B-C)",
+        r2c4: "اختلاف با تارگت",
         rows2: [
           ["تیم فروش شمال و مرکز", 162000000, 150000000],
           ["تیم فروش آنلاین", 134000000, 140000000],
@@ -827,23 +828,23 @@
       },
       inventory: {
         label: "انبارداری و نقطه سفارش",
-        file1Name: "excelbase-02-inventory-kardex-dashboard.xls",
+        file1Name: "excelbase-02-inventory-kardex-dashboard.xlsx",
         file1Title: "داشبورد کاردکس و نقطه سفارش - اکسل بیس",
         c1: "کد و نام کالا",
         c2: "موجودی فعلی (عدد)",
         c3: "نقطه سفارش (عدد)",
-        c4: "مازاد/کمبود نسبت به حد سفارش (B-C)",
+        c4: "مازاد/کمبود نسبت به حد سفارش",
         rows1: [
           ["EB-101 قلم پرفروش الف", 145, 40],
           ["EB-102 قلم پرفروش ب", 16, 25],
           ["EB-103 قلم پرفروش ج", 82, 30]
         ],
-        file2Name: "excelbase-02-warehouse-in-out.xls",
+        file2Name: "excelbase-02-warehouse-in-out.xlsx",
         file2Title: "دفتر ورود و خروج انبار - اکسل بیس",
         r2c1: "شرح سند انبار",
         r2c2: "تعداد وارده",
         r2c3: "تعداد صادره",
-        r2c4: "خالص گردش سند (فرمول B-C)",
+        r2c4: "خالص گردش سند",
         rows2: [
           ["خرید و ورود بار شماره ۱۰۱", 200, 55],
           ["حواله خروج سفارش مشتری", 10, 184],
@@ -852,23 +853,23 @@
       },
       finance: {
         label: "مدیریت چک‌ها و مطالبات",
-        file1Name: "excelbase-03-checks-cashflow-dashboard.xls",
+        file1Name: "excelbase-03-checks-cashflow-dashboard.xlsx",
         file1Title: "داشبورد سررسید چک و جریان نقد - اکسل بیس",
         c1: "بازه / سرفصل مالی",
         c2: "دریافتی / وصولی (تومان)",
         c3: "پرداختی / سررسید (تومان)",
-        c4: "مانده خالص نقد (فرمول B-C)",
+        c4: "مانده خالص نقد",
         rows1: [
           ["هفته اول ماه", 140000000, 85000000],
           ["هفته دوم ماه", 118000000, 70000000],
           ["هفته سوم ماه", 162000000, 94000000]
         ],
-        file2Name: "excelbase-03-customer-receivables.xls",
+        file2Name: "excelbase-03-customer-receivables.xlsx",
         file2Title: "صورتحساب و مانده مطالبات مشتریان - اکسل بیس",
         r2c1: "حساب مشتری / طرف حساب",
         r2c2: "مجموع فاکتورها (تومان)",
         r2c3: "مبلغ دریافت‌شده (تومان)",
-        r2c4: "مانده طلب مشتری (فرمول B-C)",
+        r2c4: "مانده طلب مشتری",
         rows2: [
           ["مشتری تجاری شماره ۱", 95000000, 70000000],
           ["مشتری تجاری شماره ۲", 120000000, 120000000],
@@ -877,23 +878,23 @@
       },
       payroll: {
         label: "حقوق و دستمزد",
-        file1Name: "excelbase-04-payroll-dashboard.xls",
+        file1Name: "excelbase-04-payroll-dashboard.xlsx",
         file1Title: "داشبورد هزینه‌های پرسنلی و حقوق - اکسل بیس",
         c1: "واحد سازمانی",
         c2: "جمع حقوق پایه (تومان)",
         c3: "جمع اضافه‌کاری (تومان)",
-        c4: "جمع ناخالص واحد (فرمول B+C)",
+        c4: "جمع ناخالص واحد",
         rows1: [
           ["واحد فروش و بازرگانی", 24000000, 4800000],
           ["واحد انبار و لجستیک", 20000000, 5400000],
           ["واحد مالی و اداری", 22000000, 2500000]
         ],
-        file2Name: "excelbase-04-payslip-calculator.xls",
+        file2Name: "excelbase-04-payslip-calculator.xlsx",
         file2Title: "محاسبه‌گر کارکرد و فیش حقوقی - اکسل بیس",
         r2c1: "عنوان پرسنل",
         r2c2: "مبلغ ناخالص (تومان)",
         r2c3: "کسورات و مساعده (تومان)",
-        r2c4: "خالص پرداختی (فرمول B-C)",
+        r2c4: "خالص پرداختی",
         rows2: [
           ["کارشناس فروش ۱", 28800000, 4300000],
           ["مسئول انبار", 31200000, 5000000],
@@ -902,23 +903,23 @@
       },
       production: {
         label: "بهای تمام‌شده و BOM تولید",
-        file1Name: "excelbase-05-bom-costing-dashboard.xls",
+        file1Name: "excelbase-05-bom-costing-dashboard.xlsx",
         file1Title: "داشبورد بهای تمام‌شده محصول (BOM) - اکسل بیس",
         c1: "محصول تولیدی",
         c2: "هزینه مواد اولیه (تومان)",
         c3: "سربار و دستمزد (تومان)",
-        c4: "بهای تمام‌شده کل (فرمول B+C)",
+        c4: "بهای تمام‌شده کل",
         rows1: [
           ["محصول تولیدی سری A", 75000000, 28000000],
           ["محصول تولیدی سری B", 64000000, 25000000],
           ["محصول تولیدی سری C", 51000000, 22000000]
         ],
-        file2Name: "excelbase-05-raw-materials-usage.xls",
+        file2Name: "excelbase-05-raw-materials-usage.xlsx",
         file2Title: "کنترل مصرف مواد اولیه خط تولید - اکسل بیس",
         r2c1: "ماده اولیه / قلم مصرفی",
         r2c2: "مصرف واقعی (واحد)",
         r2c3: "مصرف استاندارد (واحد)",
-        r2c4: "انحراف مصرف (فرمول B-C)",
+        r2c4: "انحراف مصرف",
         rows2: [
           ["ماده اولیه اصلی ۱", 512, 500],
           ["ماده اولیه اصلی ۲", 315, 320],
@@ -927,23 +928,23 @@
       },
       crm: {
         label: "پیگیری مشتریان (CRM)",
-        file1Name: "excelbase-06-crm-pipeline-dashboard.xls",
+        file1Name: "excelbase-06-crm-pipeline-dashboard.xlsx",
         file1Title: "داشبورد قیف فروش و CRM - اکسل بیس",
         c1: "مرحله قیف فروش",
         c2: "ارزش پیشنهادی (تومان)",
         c3: "مبلغ نهایی‌شده (تومان)",
-        c4: "مبلغ در حال مذاکره (فرمول B-C)",
+        c4: "مبلغ در حال مذاکره",
         rows1: [
           ["ارسال پیش‌فاکتور و مذاکره", 130000000, 75000000],
           ["جلسه فنی و دمو محصول", 105000000, 68000000],
           ["عقد قرارداد و تحویل", 75000000, 52000000]
         ],
-        file2Name: "excelbase-06-follow-up-schedule.xls",
+        file2Name: "excelbase-06-follow-up-schedule.xlsx",
         file2Title: "برنامه پیگیری روزانه مشتریان - اکسل بیس",
         r2c1: "مشتری / فرصت فروش",
         r2c2: "درصد احتمال خرید",
         r2c3: "حداقل احتمال هدف",
-        r2c4: "اختلاف با هدف (فرمول B-C)",
+        r2c4: "اختلاف با هدف",
         rows2: [
           ["شرکت پخش افق", 85, 70],
           ["فروشگاه زنجیره‌ای پارسا", 70, 60],
@@ -952,136 +953,53 @@
       }
     };
 
-    function createStyledWorkbookXml(sheetTitle, c1, c2, c3, c4, rows, isPlusFormula) {
+    function buildRealXlsx(filename, title, c1, c2, c3, c4, rows, isPlus) {
+      if (typeof XLSX === "undefined") {
+        showToast("خطا در بارگذاری کتابخانه اکسل؛ اتصال اینترنت را بررسی کنید.");
+        return;
+      }
+
       const startRow = 4;
       const endRow = startRow + rows.length - 1;
       const totalRow = endRow + 1;
-      const opSign = isPlusFormula ? "+" : "-";
+      const op = isPlus ? "+" : "-";
 
-      const dataRowsXml = rows.map((r, idx) => {
-        const rowNum = startRow + idx;
-        return `
-      <Row ss:Height="24">
-        <Cell ss:StyleID="CellText"><Data ss:Type="String">${r[0]}</Data></Cell>
-        <Cell ss:StyleID="CellNum"><Data ss:Type="Number">${r[1]}</Data></Cell>
-        <Cell ss:StyleID="CellNum"><Data ss:Type="Number">${r[2]}</Data></Cell>
-        <Cell ss:StyleID="CellHighlight" ss:Formula="=B${rowNum}${opSign}C${rowNum}"><Data ss:Type="Number">0</Data></Cell>
-      </Row>`;
-      }).join("");
+      const aoa = [
+        [title, "", "", "اکسل بیس • 09335310974"],
+        ["راهنما: مقادیر ستون‌ها را تغییر دهید تا فرمول‌ها به‌روز شوند", "", "", "SINAPKNM@gmail.com"],
+        [c1, c2, c3, c4]
+      ];
 
-      return `<?xml version="1.0" encoding="UTF-8"?>
-<?mso-application progid="Excel.Sheet"?>
-<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
- xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
-  <Styles>
-    <Style ss:ID="Default" ss:Name="Normal">
-      <Font ss:FontName="Vazirmatn" ss:Size="11" ss:Color="#1E293B"/>
-      <Alignment ss:Vertical="Center"/>
-    </Style>
-    <Style ss:ID="Banner">
-      <Font ss:FontName="Vazirmatn" ss:Size="14" ss:Bold="1" ss:Color="#FFFFFF"/>
-      <Interior ss:Color="#065F46" ss:Pattern="Solid"/>
-      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
-    </Style>
-    <Style ss:ID="SubBanner">
-      <Font ss:FontName="Vazirmatn" ss:Size="10" ss:Bold="1" ss:Color="#A7F3D0"/>
-      <Interior ss:Color="#0F172A" ss:Pattern="Solid"/>
-      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
-    </Style>
-    <Style ss:ID="Header">
-      <Font ss:FontName="Vazirmatn" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
-      <Interior ss:Color="#0F172A" ss:Pattern="Solid"/>
-      <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
-      <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#10B981"/>
-      </Borders>
-    </Style>
-    <Style ss:ID="CellText">
-      <Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/>
-      <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
-        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
-      </Borders>
-    </Style>
-    <Style ss:ID="CellNum">
-      <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
-      <NumberFormat ss:Format="#,##0"/>
-      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
-      <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
-        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
-      </Borders>
-    </Style>
-    <Style ss:ID="CellHighlight">
-      <Font ss:FontName="Vazirmatn" ss:Size="11" ss:Bold="1" ss:Color="#065F46"/>
-      <Interior ss:Color="#ECFDF5" ss:Pattern="Solid"/>
-      <NumberFormat ss:Format="#,##0"/>
-      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
-      <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#10B981"/>
-        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7F3D0"/>
-      </Borders>
-    </Style>
-    <Style ss:ID="TotalRow">
-      <Font ss:FontName="Vazirmatn" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
-      <Interior ss:Color="#047857" ss:Pattern="Solid"/>
-      <NumberFormat ss:Format="#,##0"/>
-      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
-    </Style>
-  </Styles>
+      rows.forEach((r, i) => {
+        const rowNum = startRow + i;
+        aoa.push([
+          r[0],
+          r[1],
+          r[2],
+          { f: `B${rowNum}${op}C${rowNum}` }
+        ]);
+      });
 
-  <Worksheet ss:Name="Dashboard" ss:RightToLeft="1">
-    <Table>
-      <Column ss:Width="220"/>
-      <Column ss:Width="150"/>
-      <Column ss:Width="150"/>
-      <Column ss:Width="185"/>
-      <Row ss:Height="34">
-        <Cell ss:StyleID="Banner"><Data ss:Type="String">${sheetTitle}</Data></Cell>
-        <Cell ss:StyleID="Banner"><Data ss:Type="String"></Data></Cell>
-        <Cell ss:StyleID="Banner"><Data ss:Type="String"></Data></Cell>
-        <Cell ss:StyleID="Banner"><Data ss:Type="String">اکسل بیس • 09335310974</Data></Cell>
-      </Row>
-      <Row ss:Height="22">
-        <Cell ss:StyleID="SubBanner"><Data ss:Type="String">راهنما: اعداد ستون‌ها را تغییر دهید تا فرمول‌های زنده به‌روز شوند</Data></Cell>
-        <Cell ss:StyleID="SubBanner"><Data ss:Type="String"></Data></Cell>
-        <Cell ss:StyleID="SubBanner"><Data ss:Type="String"></Data></Cell>
-        <Cell ss:StyleID="SubBanner"><Data ss:Type="String">SINAPKNM@gmail.com</Data></Cell>
-      </Row>
-      <Row ss:Height="30">
-        <Cell ss:StyleID="Header"><Data ss:Type="String">${c1}</Data></Cell>
-        <Cell ss:StyleID="Header"><Data ss:Type="String">${c2}</Data></Cell>
-        <Cell ss:StyleID="Header"><Data ss:Type="String">${c3}</Data></Cell>
-        <Cell ss:StyleID="Header"><Data ss:Type="String">${c4}</Data></Cell>
-      </Row>
-      ${dataRowsXml}
-      <Row ss:Height="28">
-        <Cell ss:StyleID="TotalRow"><Data ss:Type="String">جمع کل ستون‌ها (فرمول زنده SUM)</Data></Cell>
-        <Cell ss:StyleID="TotalRow" ss:Formula="=SUM(B${startRow}:B${endRow})"><Data ss:Type="Number">0</Data></Cell>
-        <Cell ss:StyleID="TotalRow" ss:Formula="=SUM(C${startRow}:C${endRow})"><Data ss:Type="Number">0</Data></Cell>
-        <Cell ss:StyleID="TotalRow" ss:Formula="=SUM(D${startRow}:D${endRow})"><Data ss:Type="Number">0</Data></Cell>
-      </Row>
-      <Row ss:Height="26">
-        <Cell ss:StyleID="CellText"><Data ss:Type="String">میانگین هر ردیف (فرمول AVERAGE)</Data></Cell>
-        <Cell ss:StyleID="CellNum" ss:Formula="=AVERAGE(B${startRow}:B${endRow})"><Data ss:Type="Number">0</Data></Cell>
-        <Cell ss:StyleID="CellNum" ss:Formula="=AVERAGE(C${startRow}:C${endRow})"><Data ss:Type="Number">0</Data></Cell>
-        <Cell ss:StyleID="CellHighlight" ss:Formula="=AVERAGE(D${startRow}:D${endRow})"><Data ss:Type="Number">0</Data></Cell>
-      </Row>
-    </Table>
-  </Worksheet>
-</Workbook>`;
-    }
+      aoa.push([
+        "جمع کل ستون‌ها",
+        { f: `SUM(B${startRow}:B${endRow})` },
+        { f: `SUM(C${startRow}:C${endRow})` },
+        { f: `SUM(D${startRow}:D${endRow})` }
+      ]);
 
-    function triggerDownload(filename, xmlContent) {
-      const blob = new Blob(["\uFEFF" + xmlContent], { type: "application/vnd.ms-excel;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      aoa.push([
+        "میانگین ردیف‌ها",
+        { f: `AVERAGE(B${startRow}:B${endRow})` },
+        { f: `AVERAGE(C${startRow}:C${endRow})` },
+        { f: `AVERAGE(D${startRow}:D${endRow})` }
+      ]);
+
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws["!cols"] = [{ wch: 30 }, { wch: 22 }, { wch: 22 }, { wch: 26 }];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Dashboard");
+      XLSX.writeFile(wb, filename);
     }
 
     function showToast(msg) {
@@ -1096,14 +1014,12 @@
       const s = SUITES[key];
       if (!s) return;
       const isPlus = key === "payroll" || key === "production";
-      const xml1 = createStyledWorkbookXml(s.file1Title, s.c1, s.c2, s.c3, s.c4, s.rows1, isPlus);
-      const xml2 = createStyledWorkbookXml(s.file2Title, s.r2c1, s.r2c2, s.r2c3, s.r2c4, s.rows2, false);
 
-      triggerDownload(s.file1Name, xml1);
-      showToast(`در حال دانلود ۲ فایل اکسل «${s.label}» با فرمول زنده...`);
+      buildRealXlsx(s.file1Name, s.file1Title, s.c1, s.c2, s.c3, s.c4, s.rows1, isPlus);
+      showToast(`در حال ساخت و دانلود ۲ فایل استاندارد .xlsx «${s.label}»...`);
 
       setTimeout(() => {
-        triggerDownload(s.file2Name, xml2);
+        buildRealXlsx(s.file2Name, s.file2Title, s.r2c1, s.r2c2, s.r2c3, s.r2c4, s.rows2, false);
       }, 650);
     }
   </script>
