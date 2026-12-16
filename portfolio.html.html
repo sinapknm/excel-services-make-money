@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نمونه‌کارها و پروژه‌های اکسل | اکسل بیس</title>
+  <meta name="description" content="مشاهده نمونه‌کارهای تخصصی اکسل بیس شامل داشبورد فروش، سیستم انبارداری، حقوق و دستمزد، مدیریت چک و اقساط و گزارش‌های مالی." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1117;
+      --card: rgba(20, 30, 42, 0.84);
+      --text: #f3f7fb;
+      --muted: #9fb0c3;
+      --primary: #10b981;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background: radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.14), transparent 36%), var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11, 17, 23, 0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .logo-mark { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(135deg, #10b981, #047857); display: grid; place-items: center; }
+    .brand-title { font-weight: 900; font-size: 1.15rem; }
+    .brand-sub { display: block; font-size: 0.74rem; color: var(--muted); }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 600; padding: 6px 10px; border-radius: 10px; }
+    nav a:hover, nav a.active-link { color: #fff; background: rgba(16, 185, 129, 0.14); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+    .btn-primary { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    section { padding: 48px 0; }
+    h1 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 900; margin-bottom: 12px; }
+    .lead { color: var(--muted); max-width: 65ch; margin-bottom: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 42px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .badge { display: inline-block; font-size: 0.78rem; padding: 4px 10px; border-radius: 8px; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; font-weight: 700; margin-bottom: 12px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    .feature-list { list-style: none; display: grid; gap: 6px; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 18px; }
+    .feature-list li::before { content: "✓ "; color: #10b981; font-weight: 900; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn { padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: #10b981; color: #fff; border-color: transparent; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { color: #6ee7b7; background: rgba(255,255,255,0.03); }
+    footer { margin-top: 48px; padding: 28px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="logo-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="white" stroke-width="2"/>
+            <path d="M3 9H21M9 9V21" stroke="white" stroke-width="2"/>
+            <path d="M12 17L15 14L17 16L20 12" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">اکسل بیس</span>
+          <span class="brand-sub">مرجع خدمات و داشبوردهای اکسل</span>
+        </span>
+      </a>
+      <nav>
+        <a href="index.html">صفحه اصلی</a>
+        <a href="services.html">خدمات و تعرفه‌ها</a>
+        <a href="portfolio.html" class="active-link">نمونه‌کارها (۶ پروژه)</a>
+        <a href="index.html#contact">ثبت سفارش</a>
+      </nav>
+      <a href="tel:09335310974" class="btn btn-primary">تماس: 09335310974</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <h1>نمونه‌کارها و سیستم‌های طراحی‌شده در اکسل بیس</h1>
+        <p class="lead">هر کدام از این سیستم‌ها بر اساس نیاز واقعی کسب‌وکارها طراحی شده و با فرمول‌های پویا، کنترل خطا و گزارش‌گیری خودکار قابل سفارشی‌سازی برای مجموعه شماست.</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge">پروژه ۰۱ • فروش و بازرگانی</span>
+            <h3>داشبورد جامع فروش و حاشیه سود</h3>
+            <p>مناسب شرکت‌های پخش و فروشگاه‌ها برای مقایسه فروش ماهانه، پرفروش‌ترین کالاها و عملکرد بازاریاب‌ها.</p>
+            <ul class="feature-list">
+              <li>محاسبه خودکار سود ناخالص و خالص</li>
+              <li>فیلتر سریع بر اساس بازه زمانی و شعبه</li>
+              <li>نمودارهای مقایسه هدف فروش (Target)</li>
+            </ul>
+            <a href="https://wa.me/989335310974?text=سلام،%20نمونه‌کار%20داشبورد%20فروش%20اکسل%20بیس%20را%20دیدم%20و%20سفارش%20دارم." target="_blank" rel="noopener" class="btn btn-primary">سفارش نمونه مشابه</a>
+          </div>
+
+          <div class="card">
+            <span class="badge">پروژه ۰۲ • انبارداری</span>
+            <h3>سیستم انبارداری، کاردکس و نقطه سفارش</h3>
+            <p>کنترل دقیق ورود و خروج کالا با محاسبه موجودی لحظه‌ای و اعلام هشدار برای کالاهای کم‌موجود.</p>
+            <ul class="feature-list">
+              <li>کاردکس ریالی و تعدادی هر کالا</li>
+              <li>هشدار رنگی رسیدن به نقطه سفارش</li>
+              <li>جلوگیری از ثبت کد کالای تکراری یا نامعتبر</li>
+            </ul>
+            <a href="https://wa.me/989335310974?text=سلام،%20نمونه‌کار%20سیستم%20انبارداری%20اکسل%20بیس%20را%20دیدم%20و%20سفارش%20دارم." target="_blank" rel="noopener" class="btn btn-primary">سفارش نمونه مشابه</a>
+          </div>
+
+          <div class="card">
+            <span class="badge">پروژه ۰۳ • مالی و حسابداری</span>
+            <h3>مدیریت چک‌ها، اقساط و مطالبات</h3>
+            <p>ثبت و پیگیری چک‌های دریافتنی و پرداختنی به همراه صورتحساب تفکیکی هر مشتری.</p>
+            <ul class="feature-list">
+              <li>محاسبه روزهای مانده تا سررسید چک</li>
+              <li>گزارش بدهکاران و بستانکاران</li>
+              <li>خلاصه جریان نقدینگی هفتگی و ماهانه</li>
+            </ul>
+            <a href="https://wa.me/989335310974?text=سلام،%20نمونه‌کار%20مدیریت%20چک%20و%20مطالبات%20اکسل%20بیس%20را%20دیدم%20و%20سفارش%20دارم." target="_blank" rel="noopener" class="btn btn-primary">سفارش نمونه مشابه</a>
+          </div>
+
+          <div class="card">
+            <span class="badge">پروژه ۰۴ • منابع انسانی</span>
+            <h3>سیستم محاسبه حقوق، دستمزد و اضافه‌کاری</h3>
+            <p>محاسبه خودکار کارکرد، اضافه‌کاری، حق بیمه، مالیات، مساعده و خروجی فیش حقوقی آماده چاپ.</p>
+            <ul class="feature-list">
+              <li>فرمول‌های به‌روز حقوق و مزایا</li>
+              <li>تولید فیش حقوقی مجزا برای هر پرسنل</li>
+              <li>گزارش جمع کل هزینه‌های پرسنلی</li>
+            </ul>
+            <a href="https://wa.me/989335310974?text=سلام،%20نمونه‌کار%20حقوق%20و%20دستمزد%20اکسل%20بیس%20را%20دیدم%20و%20سفارش%20دارم." target="_blank" rel="noopener" class="btn btn-primary">سفارش نمونه مشابه</a>
+          </div>
+
+          <div class="card">
+            <span class="badge">پروژه ۰۵ • تولید و کارگاه</span>
+            <h3>محاسبه بهای تمام‌شده و BOM تولید</h3>
+            <p>محاسبه دقیق مصرف مواد اولیه، دستمزد و سربار برای تعیین قیمت تمام‌شده هر محصول تولیدی.</p>
+            <ul class="feature-list">
+              <li>تعریف فرمول ساخت (BOM) برای هر محصول</li>
+              <li>به‌روزرسانی قیمت کل با تغییر نرخ مواد اولیه</li>
+              <li>پیشنهاد قیمت فروش بر اساس حاشیه سود</li>
+            </ul>
+            <a href="https://wa.me/989335310974?text=سلام،%20نمونه‌کار%20بهای%20تمام‌شده%20تولید%20اکسل%20بیس%20را%20دیدم%20و%20سفارش%20دارم." target="_blank" rel="noopener" class="btn btn-primary">سفارش نمونه مشابه</a>
+          </div>
+
+          <div class="card">
+            <span class="badge">پروژه ۰۶ • مدیریت پروژه و CRM</span>
+            <h3>فایل پیگیری مشتریان (CRM) و وظایف</h3>
+            <p>ثبت سرنخ‌های فروش، تاریخ پیگیری بعدی، وضعیت مذاکرات و نرخ تبدیل مشتری به خریدار.</p>
+            <ul class="feature-list">
+              <li>یادآور پیگیری‌های امروز و معوقه</li>
+              <li>گزارش عملکرد کارشناسان فروش</li>
+              <li>قیف فروش و تحلیل دلایل از دست رفتن مشتری</li>
+            </ul>
+            <a href="https://wa.me/989335310974?text=سلام،%20نمونه‌کار%20CRM%20اکسل%20بیس%20را%20دیدم%20و%20سفارش%20دارم." target="_blank" rel="noopener" class="btn btn-primary">سفارش نمونه مشابه</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-bottom: 14px;">پیش‌نمایش ساختار جداول خروجی</h2>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('sales', this)">گزارش فروش و سود</button>
+            <button class="tab-btn" onclick="switchTab('inventory', this)">کنترل موجودی انبار</button>
+            <button class="tab-btn" onclick="switchTab('payroll', this)">لیست حقوق و کارکرد</button>
+          </div>
+
+          <div class="table-wrap" id="tab-sales">
+            <table>
+              <thead><tr><th>بخش / محصول</th><th>تعداد تراکنش</th><th>فروش کل (تومان)</th><th>سود خالص (تومان)</th></tr></thead>
+              <tbody>
+                <tr><td>گزارش‌سازی مدیریتی</td><td>۲۸</td><td>۹۸,۰۰۰,۰۰۰</td><td>۴۱,۰۰۰,۰۰۰</td></tr>
+                <tr><td>فایل کنترل انبار و فروش</td><td>۱۹</td><td>۷۶,۰۰۰,۰۰۰</td><td>۳۳,۵۰۰,۰۰۰</td></tr>
+                <tr><td>اتوماسیون محاسبات مالی</td><td>۱۴</td><td>۶۴,۰۰۰,۰۰۰</td><td>۲۹,۰۰۰,۰۰۰</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap" id="tab-inventory" style="display:none;">
+            <table>
+              <thead><tr><th>کد کالا</th><th>نام قلم</th><th>موجودی فعلی</th><th>وضعیت</th></tr></thead>
+              <tbody>
+                <tr><td>EB-101</td><td>قلم پرمصرف شماره ۱</td><td>۱۴۵</td><td>موجودی کافی</td></tr>
+                <tr><td>EB-102</td><td>قلم پرمصرف شماره ۲</td><td>۱۶</td><td>نزدیک حد سفارش</td></tr>
+                <tr><td>EB-103</td><td>قلم پرمصرف شماره ۳</td><td>۸۲</td><td>موجودی کافی</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap" id="tab-payroll" style="display:none;">
+            <table>
+              <thead><tr><th>نام پرسنل</th><th>روز کارکرد</th><th>اضافه‌کاری (ساعت)</th><th>خالص پرداختی (تومان)</th></tr></thead>
+              <tbody>
+                <tr><td>کارشناس فروش ۱</td><td>۳۰</td><td>۱۲</td><td>۲۴,۵۰۰,۰۰۰</td></tr>
+                <tr><td>مسئول انبار</td><td>۲۹</td><td>۱۸</td><td>۲۶,۲۰۰,۰۰۰</td></tr>
+                <tr><td>حسابدار</td><td>۳۰</td><td>۶</td><td>۲۸,۰۰۰,۰۰۰</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>اکسل بیس</strong> • خدمات تخصصی اکسل، داشبورد و گزارش‌سازی | تماس: <strong>09335310974</strong> • ایمیل: <strong>SINAPKNM@gmail.com</strong>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(name, el) {
+      ["sales", "inventory", "payroll"].forEach(id => {
+        document.getElementById("tab-" + id).style.display = id === name ? "block" : "none";
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      el.classList.add("active");
+    }
+  </script>
+</body>
+</html>
