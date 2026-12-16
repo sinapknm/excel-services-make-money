@@ -472,4 +472,329 @@
                 </div>
               </div>
 
-              <ul class="excel-list" style="
+              <ul class="excel-list" style="margin-top:12px;">
+                <li><strong>فایل ۱:</strong> داشبورد هزینه‌های پرسنلی و حقوق</li>
+                <li><strong>فایل ۲:</strong> محاسبه‌گر کارکرد و فیش حقوقی</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="downloadSuite('payroll')">
+              دانلود ۲ فایل اکسل حقوق و دستمزد
+            </button>
+          </article>
+
+          <!-- پروژه 5 -->
+          <article class="proj-card">
+            <div>
+              <div class="proj-top">
+                <span class="proj-cat">تولید و کارگاه</span>
+                <span class="proj-files">۲ فایل اکسل</span>
+              </div>
+              <h2>۵. بهای تمام‌شده و BOM تولید</h2>
+              <p>محاسبه هزینه مواد اولیه، سربار تولید و قیمت پیشنهادی فروش برای هر واحد محصول.</p>
+
+              <div class="mini-dash">
+                <div class="kpi-mini">
+                  <div class="kpi-box"><small>مواد اولیه نمونه</small><strong>۱۹۰ میلیون</strong></div>
+                  <div class="kpi-box"><small>سربار و تولید</small><strong>۷۵ میلیون</strong></div>
+                </div>
+                <div class="prog-row">
+                  <div class="prog-head"><span>شفافیت بهای تمام‌شده</span><span>۹۵٪</span></div>
+                  <div class="prog-bar"><div class="prog-fill" style="width:95%;"></div></div>
+                </div>
+              </div>
+
+              <ul class="excel-list" style="margin-top:12px;">
+                <li><strong>فایل ۱:</strong> داشبورد بهای تمام‌شده محصول (BOM)</li>
+                <li><strong>فایل ۲:</strong> کنترل مصرف مواد اولیه خط تولید</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="downloadSuite('production')">
+              دانلود ۲ فایل اکسل بهای تمام‌شده
+            </button>
+          </article>
+
+          <!-- پروژه 6 -->
+          <article class="proj-card">
+            <div>
+              <div class="proj-top">
+                <span class="proj-cat">مشتریان و فروش</span>
+                <span class="proj-files">۲ فایل اکسل</span>
+              </div>
+              <h2>۶. پیگیری مشتریان (CRM) و تماس‌ها</h2>
+              <p>مدیریت سرنخ‌های فروش، ارزش معاملات، پیگیری‌های امروز و نرخ تبدیل مشتری.</p>
+
+              <div class="mini-dash">
+                <div class="kpi-mini">
+                  <div class="kpi-box"><small>ارزش فرصت‌ها</small><strong>۳۱۰ میلیون</strong></div>
+                  <div class="kpi-box"><small>فروش نهایی‌شده</small><strong>۱۹۵ میلیون</strong></div>
+                </div>
+                <div class="prog-row">
+                  <div class="prog-head"><span>نرخ تبدیل مشتری</span><span>۶۳٪</span></div>
+                  <div class="prog-bar"><div class="prog-fill" style="width:63%;"></div></div>
+                </div>
+              </div>
+
+              <ul class="excel-list" style="margin-top:12px;">
+                <li><strong>فایل ۱:</strong> داشبورد قیف فروش و نرخ تبدیل CRM</li>
+                <li><strong>فایل ۲:</strong> برنامه پیگیری روزانه مشتریان</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="downloadSuite('crm')">
+              دانلود ۲ فایل اکسل CRM
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="downloadToast"></div>
+
+  <footer>
+    <div class="container">
+      <strong>اکسل بیس</strong> • خدمات تخصصی اکسل، داشبورد و گزارش‌سازی | تماس: <strong>09335310974</strong> • ایمیل: <strong>SINAPKNM@gmail.com</strong>
+    </div>
+  </footer>
+
+  <script>
+    const SUITES = {
+      sales: {
+        label: "فروش و سودآوری",
+        file1Name: "excelbase-01-sales-dashboard.xls",
+        file1Title: "داشبورد فروش و سودآوری - اکسل بیس",
+        col1: "بخش / کانال فروش",
+        col2: "فروش کل (تومان)",
+        col3: "سود خالص (تومان)",
+        col4: "وضعیت عملکرد",
+        rows1: [
+          ["فروش سازمانی و عمده", 185000000, 68000000, "فراتر از هدف"],
+          ["فروش آنلاین و شبکه‌های اجتماعی", 140000000, 52000000, "رشد مطلوب"],
+          ["فروش حضوری و نمایندگی", 100000000, 34000000, "نیاز به کمپین"]
+        ],
+        file2Name: "excelbase-01-sales-reps-target.xls",
+        file2Title: "گزارش عملکرد تیم فروش و تارگت - اکسل بیس",
+        r2Col1: "کارشناس / بخش فروش",
+        r2Col2: "فروش محقق‌شده (تومان)",
+        r2Col3: "تارگت تعیین‌شده (تومان)",
+        r2Col4: "یادداشت مدیریتی",
+        rows2: [
+          ["تیم فروش شمال و مرکز", 162000000, 150000000, "بیش از ۱۰۸٪ تارگت"],
+          ["تیم فروش آنلاین", 134000000, 140000000, "نزدیک به هدف"],
+          ["تیم فروش سازمانی", 129000000, 120000000, "تسویه قراردادی"]
+        ]
+      },
+      inventory: {
+        label: "انبارداری و نقطه سفارش",
+        file1Name: "excelbase-02-inventory-kardex-dashboard.xls",
+        file1Title: "داشبورد کاردکس و نقطه سفارش - اکسل بیس",
+        col1: "کد و نام کالا",
+        col2: "موجودی فعلی (عدد)",
+        col3: "نقطه سفارش (عدد)",
+        col4: "وضعیت انبار",
+        rows1: [
+          ["EB-101 قلم پرفروش الف", 145, 40, "موجودی کاملاً ایمن"],
+          ["EB-102 قلم پرفروش ب", 16, 25, "نیاز به سفارش فوری"],
+          ["EB-103 قلم پرفروش ج", 82, 30, "وضعیت مناسب"]
+        ],
+        file2Name: "excelbase-02-warehouse-in-out.xls",
+        file2Title: "دفتر ورود و خروج انبار - اکسل بیس",
+        r2Col1: "شرح سند انبار",
+        r2Col2: "تعداد وارده",
+        r2Col3: "تعداد صادره",
+        r2Col4: "کنترل انباردار",
+        rows2: [
+          ["خرید و ورود بار شماره ۱۰۱", 200, 55, "ثبت و تایید شد"],
+          ["حواله خروج سفارش مشتری", 0, 184, "تحویل به باربری"],
+          ["برگشت از فروش و اصلاح موجودی", 25, 0, "کنترل کیفی انجام شد"]
+        ]
+      },
+      finance: {
+        label: "مدیریت چک‌ها و مطالبات",
+        file1Name: "excelbase-03-checks-cashflow-dashboard.xls",
+        file1Title: "داشبورد سررسید چک و جریان نقد - اکسل بیس",
+        col1: "بازه / سرفصل مالی",
+        col2: "دریافتی / وصولی (تومان)",
+        col3: "پرداختی / سررسید (تومان)",
+        col4: "وضعیت نقدینگی",
+        rows1: [
+          ["هفته اول ماه", 140000000, 85000000, "مثبت و پایدار"],
+          ["هفته دوم ماه", 118000000, 70000000, "تراز مثبت"],
+          ["هفته سوم ماه", 162000000, 94000000, "نقدینگی مناسب"]
+        ],
+        file2Name: "excelbase-03-customer-receivables.xls",
+        file2Title: "صورتحساب و مانده مطالبات مشتریان - اکسل بیس",
+        r2Col1: "حساب مشتری / طرف حساب",
+        r2Col2: "مجموع فاکتورها (تومان)",
+        r2Col3: "مبلغ دریافت‌شده (تومان)",
+        r2Col4: "وضعیت وصول",
+        rows2: [
+          ["مشتری تجاری شماره ۱", 95000000, 70000000, "چک در جریان وصول"],
+          ["مشتری تجاری شماره ۲", 120000000, 120000000, "تسویه کامل"],
+          ["مشتری تجاری شماره ۳", 78000000, 40000000, "پیگیری قسط بعدی"]
+        ]
+      },
+      payroll: {
+        label: "حقوق و دستمزد",
+        file1Name: "excelbase-04-payroll-dashboard.xls",
+        file1Title: "داشبورد هزینه‌های پرسنلی و حقوق - اکسل بیس",
+        col1: "واحد سازمانی",
+        col2: "جمع حقوق پایه (تومان)",
+        col3: "جمع اضافه‌کاری (تومان)",
+        col4: "وضعیت ماه جاری",
+        rows1: [
+          ["واحد فروش و بازرگانی", 24000000, 4800000, "تایید مدیر فروش"],
+          ["واحد انبار و لجستیک", 20000000, 5400000, "تایید انبارداری"],
+          ["واحد مالی و اداری", 22000000, 2500000, "آماده واریز"]
+        ],
+        file2Name: "excelbase-04-payslip-calculator.xls",
+        file2Title: "محاسبه‌گر کارکرد و فیش حقوقی - اکسل بیس",
+        r2Col1: "عنوان پرسنل",
+        r2Col2: "مبلغ ناخالص (تومان)",
+        r2Col3: "کسورات و مساعده (تومان)",
+        r2Col4: "خروجی فیش",
+        rows2: [
+          ["کارشناس فروش ۱", 28800000, 4300000, "فیش آماده چاپ"],
+          ["مسئول انبار", 31200000, 5000000, "فیش آماده چاپ"],
+          ["حسابدار", 32500000, 4500000, "فیش آماده چاپ"]
+        ]
+      },
+      production: {
+        label: "بهای تمام‌شده و BOM تولید",
+        file1Name: "excelbase-05-bom-costing-dashboard.xls",
+        file1Title: "داشبورد بهای تمام‌شده محصول (BOM) - اکسل بیس",
+        col1: "محصول تولیدی",
+        col2: "هزینه مواد اولیه (تومان)",
+        col3: "سربار و دستمزد (تومان)",
+        col4: "وضعیت قیمت‌گذاری",
+        rows1: [
+          ["محصول تولیدی سری A", 75000000, 28000000, "حاشیه سود ۳۲٪"],
+          ["محصول تولیدی سری B", 64000000, 25000000, "حاشیه سود ۲۹٪"],
+          ["محصول تولیدی سری C", 51000000, 22000000, "نیاز به بازبینی نرخ"]
+        ],
+        file2Name: "excelbase-05-raw-materials-usage.xls",
+        file2Title: "کنترل مصرف مواد اولیه خط تولید - اکسل بیس",
+        r2Col1: "ماده اولیه / قلم مصرفی",
+        r2Col2: "مصرف استاندارد (واحد)",
+        r2Col3: "مصرف واقعی (واحد)",
+        r2Col4: "تحلیل انحراف",
+        rows2: [
+          ["ماده اولیه اصلی ۱", 500, 512, "انحراف جزئی ۲.۴٪"],
+          ["ماده اولیه اصلی ۲", 320, 315, "مصرف بهینه"],
+          ["بسته‌بندی و ملزومات", 400, 400, "مطابق استاندارد"]
+        ]
+      },
+      crm: {
+        label: "پیگیری مشتریان (CRM)",
+        file1Name: "excelbase-06-crm-pipeline-dashboard.xls",
+        file1Title: "داشبورد قیف فروش و CRM - اکسل بیس",
+        col1: "مرحله قیف فروش",
+        col2: "ارزش پیشنهادی (تومان)",
+        col3: "مبلغ نهایی‌شده (تومان)",
+        col4: "وضعیت پیگیری",
+        rows1: [
+          ["ارسال پیش‌فاکتور و مذاکره", 130000000, 75000000, "در حال پیگیری"],
+          ["جلسه فنی و دمو محصول", 105000000, 68000000, "احتمال تبدیل بالا"],
+          ["عقد قرارداد و تحویل", 75000000, 52000000, "نهایی‌شده"]
+        ],
+        file2Name: "excelbase-06-follow-up-schedule.xls",
+        file2Title: "برنامه پیگیری روزانه مشتریان - اکسل بیس",
+        r2Col1: "مشتری / فرصت فروش",
+        r2Col2: "اولویت تماس (۱ تا ۱۰)",
+        r2Col3: "درصد احتمال خرید",
+        r2Col4: "اقدام بعدی",
+        rows2: [
+          ["شرکت پخش افق", 9, 85, "تماس هماهنگی واریز"],
+          ["فروشگاه زنجیره‌ای پارسا", 8, 70, "ارسال فایل نمونه"],
+          ["بازرگانی مهر", 7, 55, "پیگیری پاسخ استعلام"]
+        ]
+      }
+    };
+
+    function createWorkbookXml(sheetTitle, c1, c2, c3, c4, rows, subSheetName) {
+      const xmlRows = rows.map(r => `
+        <Row>
+          <Cell><Data ss:Type="String">${r[0]}</Data></Cell>
+          <Cell><Data ss:Type="Number">${r[1]}</Data></Cell>
+          <Cell><Data ss:Type="Number">${r[2]}</Data></Cell>
+          <Cell><Data ss:Type="String">${r[3]}</Data></Cell>
+        </Row>
+      `).join("");
+
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Worksheet ss:Name="Dashboard">
+    <Table>
+      <Row>
+        <Cell><Data ss:Type="String">${sheetTitle}</Data></Cell>
+        <Cell><Data ss:Type="String"></Data></Cell>
+        <Cell><Data ss:Type="String"></Data></Cell>
+        <Cell><Data ss:Type="String">اکسل بیس • 09335310974</Data></Cell>
+      </Row>
+      <Row>
+        <Cell><Data ss:Type="String">${c1}</Data></Cell>
+        <Cell><Data ss:Type="String">${c2}</Data></Cell>
+        <Cell><Data ss:Type="String">${c3}</Data></Cell>
+        <Cell><Data ss:Type="String">${c4}</Data></Cell>
+      </Row>
+      ${xmlRows}
+      <Row>
+        <Cell><Data ss:Type="String">جمع کل (فرمول زنده SUM)</Data></Cell>
+        <Cell ss:Formula="=SUM(R[-${rows.length}]C:R[-1]C)"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:Formula="=SUM(R[-${rows.length}]C:R[-1]C)"><Data ss:Type="Number">0</Data></Cell>
+        <Cell><Data ss:Type="String">به‌روزرسانی خودکار</Data></Cell>
+      </Row>
+    </Table>
+  </Worksheet>
+  <Worksheet ss:Name="${subSheetName}">
+    <Table>
+      <Row>
+        <Cell><Data ss:Type="String">${c1}</Data></Cell>
+        <Cell><Data ss:Type="String">${c2}</Data></Cell>
+        <Cell><Data ss:Type="String">${c3}</Data></Cell>
+        <Cell><Data ss:Type="String">${c4}</Data></Cell>
+      </Row>
+      ${xmlRows}
+    </Table>
+  </Worksheet>
+</Workbook>`;
+    }
+
+    function triggerDownload(filename, xmlContent) {
+      const blob = new Blob(["\uFEFF" + xmlContent], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("downloadToast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 3600);
+    }
+
+    function downloadSuite(key) {
+      const s = SUITES[key];
+      if (!s) return;
+      const xml1 = createWorkbookXml(s.file1Title, s.col1, s.col2, s.col3, s.col4, s.rows1, "RawData");
+      const xml2 = createWorkbookXml(s.file2Title, s.r2Col1, s.r2Col2, s.r2Col3, s.r2Col4, s.rows2, "Summary");
+
+      triggerDownload(s.file1Name, xml1);
+      showToast(`در حال دانلود ۲ فایل اکسل «${s.label}»...`);
+
+      setTimeout(() => {
+        triggerDownload(s.file2Name, xml2);
+      }, 650);
+    }
+  </script>
+</body>
+</html>
